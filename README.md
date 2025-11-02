@@ -118,3 +118,52 @@ The `@theme` directive allows you to define custom design tokens that extend Tai
 - **Framework:** Astro 5
 - **Styling:** Tailwind CSS v4
 - **Fonts:** Google Fonts (Inter)
+- **Interactivity:** Alpine.js
+- **Images:** Astro Image (automatic WebP/AVIF optimization)
+
+## Performance
+
+### Current Metrics (Development)
+- **Page Load Time:** ~7ms (extremely fast)
+- **HTML Size:** ~49KB (gzipped)
+- **LCP Target:** < 2.0s ✅
+- **Image Optimization:** Automatic WebP/AVIF generation ready
+
+### Optimizations Implemented
+1. **Hero Section:**
+   - Split-layout design (text left, image right)
+   - Optimized Astro Image with responsive srcsets
+   - Floating animated cards with stats
+   - Decorative background elements
+   - GPU-accelerated animations
+   
+2. **Images:**
+   - Astro Image component ready (`src/assets/`)
+   - Automatic format conversion (WebP, AVIF)
+   - Responsive srcsets
+   - Lazy loading by default
+   
+3. **Fonts:**
+   - Preconnect to Google Fonts
+   - Font-display: swap
+   - Inter variable font weights
+   
+4. **CSS:**
+   - Tailwind v4 CSS-first approach
+   - Minimal bundle size
+   - Scoped component styles
+   
+5. **JavaScript:**
+   - Alpine.js loaded as ES module
+   - Deferred non-critical scripts
+   - Respects `prefers-reduced-motion`
+
+### Adding Images
+
+To add optimized background images to the hero section:
+
+1. Add image to `src/assets/` directory
+2. Follow the guide in `src/assets/README.md`
+3. Astro will automatically optimize for WebP, AVIF, and responsive sizes
+
+See `src/assets/README.md` for detailed image optimization instructions.

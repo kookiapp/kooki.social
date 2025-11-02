@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
+import Hero from '../components/Hero.astro';
 ---
 
 <Layout title="Kooki - Home Cooking Marketplace">
@@ -8,23 +9,7 @@ import Navigation from '../components/Navigation.astro';
 	
 	<main>
 		<!-- Hero Section -->
-		<section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-white">
-			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-				<h1 class="text-5xl md:text-6xl font-bold text-secondary-600 mb-6">
-					Delicious Home Cooking,<br />
-					<span class="text-primary-500">Delivered to Your Door</span>
-				</h1>
-				<p class="text-xl text-secondary-500 mb-8 max-w-2xl mx-auto">
-					Connect with talented home chefs in your neighborhood. Enjoy authentic, homemade meals made with love.
-				</p>
-				<a 
-					href="#waitlist" 
-					class="inline-block bg-primary-500 hover:bg-primary-600 text-white font-semibold px-8 py-4 rounded-full text-lg transition-colors"
-				>
-					Join the Waitlist
-				</a>
-			</div>
-		</section>
+		<Hero />
 
 		<!-- Features Section -->
 		<section id="features" class="py-20 bg-white">
