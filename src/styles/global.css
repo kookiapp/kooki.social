@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #FFF5F0;
+  --color-primary-100: #FFE8DC;
+  --color-primary-500: #FF6B35;
+  --color-primary-600: #E55A2B;
+  --color-primary-700: #CC4A21;
+  
+  --color-secondary-500: #2D3748;
+  --color-secondary-600: #1A202C;
+  
+  --color-accent-500: #48BB78;
+  
+  --color-gray-200: #e5e7eb;
+  
+  --font-family-sans: Inter, system-ui, sans-serif;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
