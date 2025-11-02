@@ -1,16 +1,55 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Kooki - Home Cooking Marketplace">
+	<main class="min-h-screen bg-gray-50">
+		<!-- Test Primary Colors -->
+		<section class="bg-primary-500 text-white p-8">
+			<h1 class="text-4xl font-bold mb-4">Welcome to Kooki</h1>
+			<p class="text-lg">Testing Primary Orange (#FF6B35)</p>
+		</section>
+
+		<!-- Test Primary Shades -->
+		<section class="p-8">
+			<h2 class="text-2xl font-semibold text-secondary-500 mb-4">Primary Color Shades</h2>
+			<div class="flex gap-4 mb-8">
+				<div class="bg-primary-50 p-4 rounded">
+					<p class="text-sm text-secondary-500">primary-50</p>
+				</div>
+				<div class="bg-primary-100 p-4 rounded">
+					<p class="text-sm text-secondary-500">primary-100</p>
+				</div>
+				<div class="bg-primary-500 p-4 rounded">
+					<p class="text-sm text-white">primary-500</p>
+				</div>
+				<div class="bg-primary-600 p-4 rounded">
+					<p class="text-sm text-white">primary-600</p>
+				</div>
+				<div class="bg-primary-700 p-4 rounded">
+					<p class="text-sm text-white">primary-700</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Test Secondary & Accent -->
+		<section class="bg-secondary-500 text-white p-8 mb-8">
+			<h2 class="text-2xl font-semibold mb-2">Secondary Gray</h2>
+			<p>Testing Secondary (#2D3748)</p>
+		</section>
+
+		<section class="bg-accent-500 text-white p-8">
+			<h2 class="text-2xl font-semibold mb-2">Accent Green</h2>
+			<p>Testing Accent (#48BB78) - Success & Freshness</p>
+		</section>
+
+		<!-- Test Inter Font -->
+		<section class="p-8">
+			<h2 class="text-2xl font-bold text-secondary-500 mb-2">Inter Font Test</h2>
+			<p class="font-normal">Regular (400)</p>
+			<p class="font-medium">Medium (500)</p>
+			<p class="font-semibold">Semibold (600)</p>
+			<p class="font-bold">Bold (700)</p>
+		</section>
+	</main>
+</Layout>
