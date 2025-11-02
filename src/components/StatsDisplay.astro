@@ -24,11 +24,15 @@
     </div>
   </div>
   
-  <div class="stats-cta">
+  <div class="stats-cta" x-data>
     <p class="cta-text">Join <strong>500+ food enthusiasts</strong> on the waitlist</p>
-    <a href="#waitlist" class="cta-button">
+    <button 
+      @click="$dispatch('open-modal', 'waitlist')"
+      class="cta-button"
+      type="button"
+    >
       Get Early Access
-    </a>
+    </button>
   </div>
 </div>
 
@@ -107,6 +111,8 @@
     color: var(--color-primary-500, #FF6B35);
     padding: 1rem 2.5rem;
     border-radius: 50px;
+    border: none;
+    cursor: pointer;
     font-weight: 700;
     font-size: 1.125rem;
     text-decoration: none;

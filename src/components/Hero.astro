@@ -28,15 +28,16 @@ import heroImage from '../assets/hero-bg.jpg';
         Share your culinary life, discover local creators, and buy homemade meals—all in one place
       </p>
       
-      <div class="hero-cta">
-        <a 
-          href="#waitlist" 
+      <div class="hero-cta" x-data>
+        <button 
+          @click="$dispatch('open-modal', 'waitlist')"
           class="cta-primary"
           aria-label="Join the Kooki waitlist"
+          type="button"
         >
           <span class="cta-icon">→</span>
           Join the Waitlist
-        </a>
+        </button>
       </div>
 
       <!-- Features list -->
@@ -265,6 +266,8 @@ import heroImage from '../assets/hero-bg.jpg';
     font-size: 1.125rem;
     font-weight: 600;
     text-decoration: none;
+    border: none;
+    cursor: pointer;
     box-shadow: 0 4px 14px rgba(255, 107, 53, 0.25);
     transition: all 0.3s ease;
     

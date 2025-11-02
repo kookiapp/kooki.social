@@ -7,6 +7,7 @@ import FeaturesSection from '../components/FeaturesSection.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import SocialProof from '../components/SocialProof.astro';
 import WaitlistForm from '../components/WaitlistForm.astro';
+import WaitlistModal from '../components/WaitlistModal.astro';
 ---
 
 <Layout title="Kooki - Home Cooking Marketplace">
@@ -28,7 +29,10 @@ import WaitlistForm from '../components/WaitlistForm.astro';
 		<!-- Social Proof Section -->
 		<SocialProof />
 
-		<!-- Waitlist Form -->
+		<!-- Waitlist Form (In-page) -->
 		<WaitlistForm />
 	</main>
+
+	<!-- Waitlist Modal (Triggered by CTAs) -->
+	<WaitlistModal />
 </Layout>

@@ -23,7 +23,7 @@
       </div>
 
       <!-- Desktop Navigation -->
-      <div class="hidden md:flex md:items-center md:gap-8">
+      <div class="hidden md:flex md:items-center md:gap-8" x-data>
         <a 
           href="#features" 
           class="text-secondary-500 hover:text-primary-500 font-medium transition-colors"
@@ -47,13 +47,14 @@
         </a>
         
         <!-- CTA Button -->
-        <a 
-          href="#waitlist" 
+        <button 
+          @click="$dispatch('open-modal', 'waitlist')" 
+          type="button"
           class="bg-primary-500 hover:bg-primary-600 text-white font-semibold px-6 py-2 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
           aria-label="Join the waitlist"
         >
           Join Waitlist
-        </a>
+        </button>
       </div>
 
       <!-- Mobile Menu Button -->
@@ -134,15 +135,15 @@
             >
               About
             </a>
-            <a 
-              href="#waitlist" 
-              @click="open = false"
-              class="block bg-primary-500 hover:bg-primary-600 text-white font-semibold px-6 py-3 rounded-full text-center transition-colors"
+            <button 
+              @click="$dispatch('open-modal', 'waitlist'); open = false"
+              type="button"
+              class="block w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold px-6 py-3 rounded-full text-center transition-colors"
               role="menuitem"
               aria-label="Join the waitlist"
             >
               Join Waitlist
-            </a>
+            </button>
           </div>
         </div>
       </div>
