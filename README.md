@@ -10,15 +10,15 @@ cd kooki.social
 
 2. Install dependencies:
 ```bash
-npm install
+bun install
 ```
 
 3. Start development server:
 ```bash
-npm run dev
+bun dev
 ```
 
 4. Build for production:
 ```bash
-npm run build
+bun build
 ```
