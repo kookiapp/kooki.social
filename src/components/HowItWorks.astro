@@ -1,0 +1,128 @@
+---
+// How It Works Section - 3-step process with alternating layout
+import Step from './Step.astro';
+---
+
+<section id="how-it-works" class="how-it-works-section">
+  <div class="how-it-works-container">
+    <div class="section-header">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">
+        Get started in three simple steps
+      </p>
+    </div>
+    
+    <div class="steps-wrapper">
+      <!-- Connecting line (CSS only) -->
+      <div class="connecting-line"></div>
+      
+      <div class="steps-container">
+        <Step 
+          number="1"
+          title="Create Your Profile"
+          description="Create your profile and share your food story. Join a community of food lovers and creators."
+          alignment="left"
+        />
+        
+        <Step 
+          number="2"
+          title="Discover Local Creators"
+          description="Discover local creators and their culinary offerings. Browse menus, read reviews, and connect."
+          alignment="right"
+        />
+        
+        <Step 
+          number="3"
+          title="Connect & Experience"
+          description="Connect, order, and experience food in a whole new way. Support local, eat better."
+          alignment="left"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how-it-works-section {
+    padding: 6rem 2rem;
+    background: linear-gradient(180deg, #faf7f5 0%, #ffffff 100%);
+    
+    @media (min-width: 768px) {
+      padding: 8rem 2rem;
+    }
+  }
+  
+  .how-it-works-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-secondary-600, #1A202C);
+    margin-bottom: 1rem;
+    
+    @media (min-width: 768px) {
+      font-size: 3rem;
+    }
+  }
+  
+  .section-subtitle {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-secondary-500, #2D3748);
+    margin: 0;
+    
+    @media (min-width: 768px) {
+      font-size: 1.25rem;
+    }
+  }
+  
+  .steps-wrapper {
+    position: relative;
+  }
+  
+  /* Connecting line between steps */
+  .connecting-line {
+    position: absolute;
+    left: 50px;
+    top: 100px;
+    bottom: 100px;
+    width: 3px;
+    background: linear-gradient(
+      180deg,
+      var(--color-primary-500, #FF6B35) 0%,
+      var(--color-primary-600, #E55A2B) 100%
+    );
+    opacity: 0.2;
+    z-index: 0;
+    
+    @media (max-width: 767px) {
+      left: 40px;
+    }
+    
+    @media (min-width: 768px) {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+  
+  .steps-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    
+    @media (min-width: 768px) {
+      gap: 5rem;
+    }
+  }
+</style>
+

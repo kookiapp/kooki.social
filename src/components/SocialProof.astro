@@ -1,0 +1,112 @@
+---
+// Social Proof Section - Testimonials and Stats
+import TestimonialCard from './TestimonialCard.astro';
+import StatsDisplay from './StatsDisplay.astro';
+
+// Placeholder testimonials
+const testimonials = [
+  {
+    quote: "Finally, a platform that brings together my love for cooking and connecting with my community. Can't wait for the launch!",
+    author: "Sarah Martinez",
+    role: "Home Chef"
+  },
+  {
+    quote: "I've been looking for something like this for years. Supporting local food creators while discovering amazing homemade meals? Sign me up!",
+    author: "Michael Chen",
+    role: "Food Enthusiast"
+  },
+  {
+    quote: "The concept is brilliant. It's like Instagram meets local farmers market meets community kitchen. This is the future of food.",
+    author: "Emma Thompson",
+    role: "Foodie & Creator"
+  }
+];
+---
+
+<section id="social-proof" class="social-proof-section">
+  <div class="social-proof-container">
+    <div class="section-header">
+      <h2 class="section-title">What People Are Saying</h2>
+      <p class="section-subtitle">
+        Join hundreds of food lovers who are excited about Kooki
+      </p>
+    </div>
+    
+    <!-- Testimonials Grid -->
+    <div class="testimonials-grid">
+      {testimonials.map((testimonial) => (
+        <TestimonialCard 
+          quote={testimonial.quote}
+          author={testimonial.author}
+          role={testimonial.role}
+        />
+      ))}
+    </div>
+    
+    <!-- Stats Display -->
+    <div class="stats-section">
+      <StatsDisplay />
+    </div>
+  </div>
+</section>
+
+<style>
+  .social-proof-section {
+    padding: 6rem 2rem;
+    background: white;
+    
+    @media (min-width: 768px) {
+      padding: 8rem 2rem;
+    }
+  }
+  
+  .social-proof-container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-secondary-600, #1A202C);
+    margin-bottom: 1rem;
+    
+    @media (min-width: 768px) {
+      font-size: 3rem;
+    }
+  }
+  
+  .section-subtitle {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-secondary-500, #2D3748);
+    margin: 0;
+    
+    @media (min-width: 768px) {
+      font-size: 1.25rem;
+    }
+  }
+  
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 5rem;
+    
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+  }
+  
+  .stats-section {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+</style>
+
