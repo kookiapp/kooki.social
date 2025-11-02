@@ -1,0 +1,587 @@
+---
+// Waitlist Form Component with Alpine.js
+// Handles email collection, user type selection, and form states
+---
+
+<section id="waitlist" class="waitlist-section">
+  <div class="waitlist-container">
+    <div class="waitlist-content">
+      <h2 class="waitlist-title">Join Our Waitlist</h2>
+      <p class="waitlist-description">
+        Be the first to know when Kooki launches in your area. 
+        Get exclusive early access and special offers!
+      </p>
+    </div>
+
+    <!-- Alpine.js Form -->
+    <div 
+      class="form-wrapper"
+      x-data="waitlistForm()"
+      x-cloak
+    >
+      <form 
+        @submit.prevent="submitForm"
+        class="waitlist-form"
+        x-show="!success"
+        x-transition
+      >
+        <!-- Name Input (Optional) -->
+        <div class="form-group">
+          <label for="name" class="form-label">
+            Name <span class="optional">(optional)</span>
+          </label>
+          <input
+            type="text"
+            id="name"
+            x-model="formData.name"
+            placeholder="Your name"
+            class="form-input"
+            :disabled="loading"
+            aria-label="Your name (optional)"
+          />
+        </div>
+
+        <!-- Email Input (Required) -->
+        <div class="form-group">
+          <label for="email" class="form-label">
+            Email <span class="required">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            x-model="formData.email"
+            placeholder="you@example.com"
+            class="form-input"
+            :class="{ 'input-error': emailError }"
+            :disabled="loading"
+            required
+            aria-label="Email address"
+            aria-required="true"
+            @blur="validateEmail"
+          />
+          <p 
+            x-show="emailError" 
+            x-text="emailError"
+            class="error-message"
+            role="alert"
+          ></p>
+        </div>
+
+        <!-- User Type Select -->
+        <div class="form-group">
+          <label for="userType" class="form-label">
+            I'm interested as...
+          </label>
+          <div class="select-wrapper">
+            <select
+              id="userType"
+              x-model="formData.userType"
+              class="form-select"
+              :disabled="loading"
+              aria-label="Select your interest type"
+            >
+              <option value="">Select one...</option>
+              <option value="foodie">🍽️ Foodie - I want to discover & order</option>
+              <option value="creator">👨‍🍳 Creator - I want to sell my food</option>
+              <option value="vendor">🏪 Vendor - I'm a business/vendor</option>
+              <option value="other">👀 Just curious</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="submit-button"
+          :disabled="loading || !formData.email"
+          :class="{ 'button-loading': loading }"
+          aria-label="Submit waitlist form"
+        >
+          <span x-show="!loading">Join the Waitlist</span>
+          <span x-show="loading" class="loading-spinner">
+            <svg class="spinner" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <circle class="spinner-circle" cx="12" cy="12" r="10" stroke-width="4" />
+            </svg>
+            Joining...
+          </span>
+        </button>
+
+        <!-- Error Message -->
+        <div 
+          x-show="error" 
+          x-transition
+          class="alert alert-error"
+          role="alert"
+          aria-live="polite"
+        >
+          <span class="alert-icon">⚠️</span>
+          <span x-text="errorMessage"></span>
+        </div>
+      </form>
+
+      <!-- Success Message -->
+      <div 
+        x-show="success" 
+        x-transition
+        class="success-card"
+        role="status"
+        aria-live="polite"
+      >
+        <div class="success-icon">✅</div>
+        <h3 class="success-title">You're on the list!</h3>
+        <p class="success-message">
+          Thanks for joining! We'll notify you as soon as Kooki launches in your area.
+          <template x-if="formData.name">
+            <br /><strong x-text="formData.name"></strong>, we can't wait to have you!
+          </template>
+        </p>
+        <button 
+          @click="resetForm" 
+          class="reset-button"
+          aria-label="Submit another signup"
+        >
+          Submit another signup
+        </button>
+      </div>
+    </div>
+
+    <!-- Social Proof -->
+    <div class="waitlist-stats">
+      <div class="stat">
+        <span class="stat-number" x-text="totalSignups"></span>
+        <span class="stat-label">people joined</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-icon">🔥</span>
+        <span class="stat-label">Hot waitlist!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import Alpine from 'alpinejs';
+
+  // Waitlist form Alpine component
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('waitlistForm', () => ({
+      // Form data
+      formData: {
+        name: '',
+        email: '',
+        userType: ''
+      },
+      
+      // State
+      loading: false,
+      success: false,
+      error: false,
+      errorMessage: '',
+      emailError: '',
+      totalSignups: 547, // Initial count
+      
+      // Validate email
+      validateEmail() {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (this.formData.email && !emailRegex.test(this.formData.email)) {
+          this.emailError = 'Please enter a valid email address';
+          return false;
+        }
+        this.emailError = '';
+        return true;
+      },
+      
+      // Submit form
+      async submitForm() {
+        // Reset states
+        this.error = false;
+        this.errorMessage = '';
+        
+        // Validate email
+        if (!this.validateEmail()) {
+          return;
+        }
+        
+        // Check required field
+        if (!this.formData.email) {
+          this.errorMessage = 'Email is required';
+          this.error = true;
+          return;
+        }
+        
+        // Set loading state
+        this.loading = true;
+        
+        try {
+          // Simulate API call (replace with actual endpoint)
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          
+          // TODO: Replace with actual API endpoint
+          // const response = await fetch('/api/waitlist', {
+          //   method: 'POST',
+          //   headers: { 'Content-Type': 'application/json' },
+          //   body: JSON.stringify(this.formData)
+          // });
+          // 
+          // if (!response.ok) throw new Error('Signup failed');
+          
+          // Success!
+          this.success = true;
+          this.totalSignups += 1;
+          
+          // Track event (if analytics enabled)
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'waitlist_signup', {
+              user_type: this.formData.userType
+            });
+          }
+          
+        } catch (err) {
+          this.error = true;
+          this.errorMessage = 'Oops! Something went wrong. Please try again.';
+          console.error('Waitlist signup error:', err);
+        } finally {
+          this.loading = false;
+        }
+      },
+      
+      // Reset form
+      resetForm() {
+        this.formData = {
+          name: '',
+          email: '',
+          userType: ''
+        };
+        this.success = false;
+        this.error = false;
+        this.errorMessage = '';
+        this.emailError = '';
+      }
+    }));
+  });
+</script>
+
+<style>
+  .waitlist-section {
+    padding: 6rem 2rem;
+    background: linear-gradient(135deg, var(--color-primary-500, #FF6B35) 0%, var(--color-primary-600, #E55A2B) 100%);
+    position: relative;
+    overflow: hidden;
+    
+    @media (min-width: 768px) {
+      padding: 8rem 2rem;
+    }
+  }
+  
+  .waitlist-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .waitlist-content {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  
+  .waitlist-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+    
+    @media (min-width: 768px) {
+      font-size: 3rem;
+    }
+  }
+  
+  .waitlist-description {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.95);
+    
+    @media (min-width: 768px) {
+      font-size: 1.25rem;
+    }
+  }
+  
+  /* Form Wrapper */
+  .form-wrapper {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    
+    @media (min-width: 768px) {
+      padding: 3rem;
+    }
+  }
+  
+  [x-cloak] {
+    display: none !important;
+  }
+  
+  /* Form Styles */
+  .waitlist-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-secondary-600, #1A202C);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  
+  .optional {
+    font-weight: 400;
+    color: var(--color-secondary-500, #2D3748);
+    font-size: 0.8125rem;
+  }
+  
+  .required {
+    color: var(--color-primary-500, #FF6B35);
+  }
+  
+  .form-input,
+  .form-select {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background: white;
+  }
+  
+  .form-input:focus,
+  .form-select:focus {
+    outline: none;
+    border-color: var(--color-primary-500, #FF6B35);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+  }
+  
+  .form-input:disabled,
+  .form-select:disabled {
+    background: #f3f4f6;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  
+  .input-error {
+    border-color: #ef4444;
+  }
+  
+  .select-wrapper {
+    position: relative;
+  }
+  
+  .form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%232D3748'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.25rem;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+  
+  /* Error Message */
+  .error-message {
+    font-size: 0.875rem;
+    color: #ef4444;
+    margin-top: 0.25rem;
+  }
+  
+  /* Submit Button */
+  .submit-button {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: var(--color-primary-500, #FF6B35);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  
+  .submit-button:hover:not(:disabled) {
+    background: var(--color-primary-600, #E55A2B);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+  }
+  
+  .submit-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .loading-spinner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .spinner {
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+  }
+  
+  .spinner-circle {
+    fill: none;
+    stroke: white;
+    stroke-linecap: round;
+    stroke-dasharray: 50;
+    stroke-dashoffset: 25;
+  }
+  
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* Alert */
+  .alert {
+    padding: 1rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    margin-top: 0.5rem;
+  }
+  
+  .alert-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+  
+  .alert-icon {
+    font-size: 1.25rem;
+  }
+  
+  /* Success Card */
+  .success-card {
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .success-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: successPop 0.5s ease-out;
+  }
+  
+  @keyframes successPop {
+    0% {
+      transform: scale(0);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  
+  .success-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-secondary-600, #1A202C);
+    margin-bottom: 0.75rem;
+  }
+  
+  .success-message {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-secondary-500, #2D3748);
+    margin-bottom: 2rem;
+  }
+  
+  .reset-button {
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    color: var(--color-primary-500, #FF6B35);
+    border: 2px solid var(--color-primary-500, #FF6B35);
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .reset-button:hover {
+    background: var(--color-primary-500, #FF6B35);
+    color: white;
+  }
+  
+  /* Waitlist Stats */
+  .waitlist-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+  }
+  
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+  }
+  
+  .stat-icon {
+    font-size: 1.5rem;
+  }
+  
+  .stat-label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .stat-divider {
+    width: 2px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.3);
+  }
+  
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .spinner {
+      animation: none;
+    }
+    
+    .success-icon {
+      animation: none;
+    }
+  }
+</style>
+

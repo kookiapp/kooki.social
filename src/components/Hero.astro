@@ -1,0 +1,441 @@
+---
+// Hero section with split layout design
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero-bg.jpg';
+---
+
+<section id="hero" class="hero-section">
+  <!-- Decorative background elements -->
+  <div class="hero-decorations">
+    <div class="decoration-circle decoration-1"></div>
+    <div class="decoration-circle decoration-2"></div>
+    <div class="decoration-blob decoration-3"></div>
+  </div>
+
+  <div class="hero-container">
+    <!-- Left Column: Content -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-icon">✨</span>
+        <span class="badge-text">Connecting communities through food</span>
+      </div>
+
+      <h1 class="hero-headline">
+        Where Food Becomes <span class="highlight">Connection</span>
+      </h1>
+      
+      <p class="hero-subheadline">
+        Share your culinary life, discover local creators, and buy homemade meals—all in one place
+      </p>
+      
+      <div class="hero-cta" x-data>
+        <button 
+          @click="$dispatch('open-modal', 'waitlist')"
+          class="cta-primary"
+          aria-label="Join the Kooki waitlist"
+          type="button"
+        >
+          <span class="cta-icon">→</span>
+          Join the Waitlist
+        </button>
+      </div>
+
+      <!-- Features list -->
+      <div class="hero-features">
+        <div class="feature-item">
+          <span class="feature-icon">🏠</span>
+          <span class="feature-text">Home-cooked meals</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🌱</span>
+          <span class="feature-text">Fresh ingredients</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">💚</span>
+          <span class="feature-text">Support local chefs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Image with floating cards -->
+    <div class="hero-visual">
+      <div class="hero-image-wrapper">
+        <Image 
+          src={heroImage} 
+          alt="Delicious homemade food"
+          loading="eager"
+          fetchpriority="high"
+          quality={85}
+          class="hero-image"
+          widths={[400, 600, 800, 1000]}
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+        
+        <!-- Floating info cards -->
+        <div class="floating-card card-1">
+          <div class="card-icon">👨‍🍳</div>
+          <div class="card-content">
+            <div class="card-label">Active Chefs</div>
+            <div class="card-value">150+</div>
+          </div>
+        </div>
+
+        <div class="floating-card card-2">
+          <div class="card-icon">🍽️</div>
+          <div class="card-content">
+            <div class="card-label">Daily Meals</div>
+            <div class="card-value">500+</div>
+          </div>
+        </div>
+
+        <div class="floating-card card-3">
+          <div class="card-icon">⭐</div>
+          <div class="card-content">
+            <div class="card-label">Rating</div>
+            <div class="card-value">4.9</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #faf7f5 0%, #ffffff 100%);
+    overflow: hidden;
+    padding: 6rem 0 4rem;
+    
+    @media (max-width: 768px) {
+      min-height: auto;
+      padding: 4rem 0 2rem;
+    }
+  }
+  
+  /* Decorative Elements */
+  .hero-decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .decoration-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  
+  .decoration-1 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #FF6B35 0%, #FFE8DC 100%);
+    top: -100px;
+    left: -100px;
+    opacity: 0.15;
+  }
+  
+  .decoration-2 {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #48BB78 0%, #E0F7E9 100%);
+    bottom: 10%;
+    right: 10%;
+    opacity: 0.15;
+  }
+  
+  .decoration-blob {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, #FFE8DC 0%, #FFF5F0 100%);
+    border-radius: 40% 60% 60% 40%;
+    top: 20%;
+    right: -100px;
+    opacity: 0.2;
+  }
+  
+  /* Main Container - Split Layout */
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+    
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    
+    @media (min-width: 1024px) {
+      gap: 6rem;
+    }
+  }
+  
+  /* Left Column - Content */
+  .hero-content {
+    text-align: left;
+    
+    @media (max-width: 767px) {
+      text-align: center;
+    }
+  }
+  
+  /* Badge */
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--color-secondary-500, #2D3748);
+  }
+  
+  .badge-icon {
+    font-size: 1rem;
+  }
+  
+  /* Headline */
+  .hero-headline {
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-secondary-600, #1A202C);
+    margin-bottom: 1.25rem;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    
+    @media (min-width: 768px) {
+      font-size: 3.5rem;
+    }
+    
+    @media (min-width: 1024px) {
+      font-size: 4rem;
+    }
+  }
+  
+  .highlight {
+    color: var(--color-primary-500, #FF6B35);
+    position: relative;
+  }
+  
+  /* Subheadline */
+  .hero-subheadline {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-secondary-500, #2D3748);
+    margin-bottom: 2rem;
+    max-width: 520px;
+    
+    @media (max-width: 767px) {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    @media (min-width: 768px) {
+      font-size: 1.125rem;
+    }
+  }
+  
+  /* CTA */
+  .hero-cta {
+    margin-bottom: 2.5rem;
+  }
+  
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--color-primary-500, #FF6B35);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255, 107, 53, 0.25);
+    transition: all 0.3s ease;
+    
+    @media (min-width: 768px) {
+      padding: 1.125rem 2.5rem;
+    }
+  }
+  
+  .cta-primary:hover {
+    background: var(--color-primary-600, #E55A2B);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.35);
+  }
+  
+  .cta-icon {
+    font-size: 1.25rem;
+    transition: transform 0.3s ease;
+  }
+  
+  .cta-primary:hover .cta-icon {
+    transform: translateX(4px);
+  }
+  
+  /* Features List */
+  .hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    
+    @media (max-width: 767px) {
+      justify-content: center;
+    }
+  }
+  
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--color-secondary-500, #2D3748);
+  }
+  
+  .feature-icon {
+    font-size: 1.125rem;
+  }
+  
+  /* Right Column - Visual */
+  .hero-visual {
+    position: relative;
+    
+    @media (max-width: 767px) {
+      order: -1;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+  
+  .hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+  
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  }
+  
+  /* Floating Cards */
+  .floating-card {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: float 3s ease-in-out infinite;
+    z-index: 10;
+  }
+  
+  .card-1 {
+    top: -2rem;
+    left: -2rem;
+    animation-delay: 0s;
+    
+    @media (max-width: 767px) {
+      top: -1rem;
+      left: -1rem;
+      transform: scale(0.85);
+    }
+  }
+  
+  .card-2 {
+    top: 40%;
+    right: -2rem;
+    animation-delay: 1s;
+    
+    @media (max-width: 767px) {
+      right: -1rem;
+      transform: scale(0.85);
+    }
+  }
+  
+  .card-3 {
+    bottom: -1.5rem;
+    left: 10%;
+    animation-delay: 2s;
+    
+    @media (max-width: 767px) {
+      bottom: -1rem;
+      transform: scale(0.85);
+    }
+  }
+  
+  .card-icon {
+    font-size: 2rem;
+    width: 3rem;
+    height: 3rem;
+    background: linear-gradient(135deg, #FFF5F0 0%, #FFE8DC 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .card-content {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .card-label {
+    font-size: 0.75rem;
+    color: var(--color-secondary-500, #2D3748);
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .card-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary-500, #FF6B35);
+  }
+  
+  /* Animations */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .floating-card {
+      animation: none;
+    }
+    
+    .cta-primary:hover,
+    .cta-icon {
+      transform: none !important;
+    }
+  }
+</style>
