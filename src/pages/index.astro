@@ -1,55 +1,132 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
 ---
 
 <Layout title="Kooki - Home Cooking Marketplace">
-	<main class="min-h-screen bg-gray-50">
-		<!-- Test Primary Colors -->
-		<section class="bg-primary-500 text-white p-8">
-			<h1 class="text-4xl font-bold mb-4">Welcome to Kooki</h1>
-			<p class="text-lg">Testing Primary Orange (#FF6B35)</p>
+	<Navigation />
+	
+	<main>
+		<!-- Hero Section -->
+		<section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-white">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+				<h1 class="text-5xl md:text-6xl font-bold text-secondary-600 mb-6">
+					Delicious Home Cooking,<br />
+					<span class="text-primary-500">Delivered to Your Door</span>
+				</h1>
+				<p class="text-xl text-secondary-500 mb-8 max-w-2xl mx-auto">
+					Connect with talented home chefs in your neighborhood. Enjoy authentic, homemade meals made with love.
+				</p>
+				<a 
+					href="#waitlist" 
+					class="inline-block bg-primary-500 hover:bg-primary-600 text-white font-semibold px-8 py-4 rounded-full text-lg transition-colors"
+				>
+					Join the Waitlist
+				</a>
+			</div>
 		</section>
 
-		<!-- Test Primary Shades -->
-		<section class="p-8">
-			<h2 class="text-2xl font-semibold text-secondary-500 mb-4">Primary Color Shades</h2>
-			<div class="flex gap-4 mb-8">
-				<div class="bg-primary-50 p-4 rounded">
-					<p class="text-sm text-secondary-500">primary-50</p>
-				</div>
-				<div class="bg-primary-100 p-4 rounded">
-					<p class="text-sm text-secondary-500">primary-100</p>
-				</div>
-				<div class="bg-primary-500 p-4 rounded">
-					<p class="text-sm text-white">primary-500</p>
-				</div>
-				<div class="bg-primary-600 p-4 rounded">
-					<p class="text-sm text-white">primary-600</p>
-				</div>
-				<div class="bg-primary-700 p-4 rounded">
-					<p class="text-sm text-white">primary-700</p>
+		<!-- Features Section -->
+		<section id="features" class="py-20 bg-white">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<h2 class="text-4xl font-bold text-center text-secondary-600 mb-12">
+					Why Choose Kooki?
+				</h2>
+				<div class="grid md:grid-cols-3 gap-8">
+					<div class="text-center p-6">
+						<div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+							<span class="text-3xl">🏠</span>
+						</div>
+						<h3 class="text-xl font-semibold text-secondary-600 mb-3">Home-Cooked Quality</h3>
+						<p class="text-secondary-500">Authentic meals prepared by passionate home chefs in your community.</p>
+					</div>
+					<div class="text-center p-6">
+						<div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+							<span class="text-3xl">🌱</span>
+						</div>
+						<h3 class="text-xl font-semibold text-secondary-600 mb-3">Fresh Ingredients</h3>
+						<p class="text-secondary-500">Made with locally sourced, fresh ingredients for the best taste.</p>
+					</div>
+					<div class="text-center p-6">
+						<div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+							<span class="text-3xl">💚</span>
+						</div>
+						<h3 class="text-xl font-semibold text-secondary-600 mb-3">Support Local</h3>
+						<p class="text-secondary-500">Help home chefs turn their passion into a thriving business.</p>
+					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- Test Secondary & Accent -->
-		<section class="bg-secondary-500 text-white p-8 mb-8">
-			<h2 class="text-2xl font-semibold mb-2">Secondary Gray</h2>
-			<p>Testing Secondary (#2D3748)</p>
+		<!-- How It Works Section -->
+		<section id="how-it-works" class="py-20 bg-gray-50">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<h2 class="text-4xl font-bold text-center text-secondary-600 mb-12">
+					How It Works
+				</h2>
+				<div class="grid md:grid-cols-3 gap-8">
+					<div class="bg-white p-8 rounded-lg shadow-sm">
+						<div class="text-primary-500 font-bold text-2xl mb-4">1</div>
+						<h3 class="text-xl font-semibold text-secondary-600 mb-3">Browse Menus</h3>
+						<p class="text-secondary-500">Explore diverse cuisines from talented home chefs near you.</p>
+					</div>
+					<div class="bg-white p-8 rounded-lg shadow-sm">
+						<div class="text-primary-500 font-bold text-2xl mb-4">2</div>
+						<h3 class="text-xl font-semibold text-secondary-600 mb-3">Place Your Order</h3>
+						<p class="text-secondary-500">Choose your favorite dishes and schedule delivery or pickup.</p>
+					</div>
+					<div class="bg-white p-8 rounded-lg shadow-sm">
+						<div class="text-primary-500 font-bold text-2xl mb-4">3</div>
+						<h3 class="text-xl font-semibold text-secondary-600 mb-3">Enjoy!</h3>
+						<p class="text-secondary-500">Savor delicious, home-cooked meals made with care.</p>
+					</div>
+				</div>
+			</div>
 		</section>
 
-		<section class="bg-accent-500 text-white p-8">
-			<h2 class="text-2xl font-semibold mb-2">Accent Green</h2>
-			<p>Testing Accent (#48BB78) - Success & Freshness</p>
+		<!-- About Section -->
+		<section id="about" class="py-20 bg-white">
+			<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+				<h2 class="text-4xl font-bold text-secondary-600 mb-6">
+					About Kooki
+				</h2>
+				<p class="text-lg text-secondary-500 mb-4">
+					We're building a platform that connects food lovers with talented home chefs in their community. 
+					Our mission is to bring people together through the joy of homemade food.
+				</p>
+				<p class="text-lg text-secondary-500">
+					Whether you're craving your grandmother's recipes or want to explore new cuisines, 
+					Kooki makes it easy to enjoy authentic, home-cooked meals.
+				</p>
+			</div>
 		</section>
 
-		<!-- Test Inter Font -->
-		<section class="p-8">
-			<h2 class="text-2xl font-bold text-secondary-500 mb-2">Inter Font Test</h2>
-			<p class="font-normal">Regular (400)</p>
-			<p class="font-medium">Medium (500)</p>
-			<p class="font-semibold">Semibold (600)</p>
-			<p class="font-bold">Bold (700)</p>
+		<!-- Waitlist Section -->
+		<section id="waitlist" class="py-20 bg-primary-500 text-white">
+			<div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+				<h2 class="text-4xl font-bold mb-6">
+					Join Our Waitlist
+				</h2>
+				<p class="text-lg mb-8 text-primary-50">
+					Be the first to know when Kooki launches in your area. 
+					Get exclusive early access and special offers!
+				</p>
+				<form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+					<input 
+						type="email" 
+						placeholder="Enter your email" 
+						class="flex-1 px-6 py-3 rounded-full text-secondary-600 focus:outline-none focus:ring-2 focus:ring-white"
+						aria-label="Email address"
+						required
+					/>
+					<button 
+						type="submit"
+						class="bg-white text-primary-500 font-semibold px-8 py-3 rounded-full hover:bg-primary-50 transition-colors"
+					>
+						Join Now
+					</button>
+				</form>
+			</div>
 		</section>
 	</main>
 </Layout>

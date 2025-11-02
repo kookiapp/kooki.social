@@ -12,5 +12,12 @@
   
   --color-accent-500: #48BB78;
   
+  --color-gray-200: #e5e7eb;
+  
   --font-family-sans: Inter, system-ui, sans-serif;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
 }
