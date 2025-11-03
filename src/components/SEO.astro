@@ -1,0 +1,95 @@
+---
+// SEO Component - Comprehensive meta tags for search engines and social media
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  url?: string;
+  type?: string;
+}
+
+const {
+  title = "Kooki - Social Marketplace for Home-Cooked Food",
+  description = "Join Kooki, the social marketplace connecting home cooks with food lovers. Discover authentic homemade meals, share your culinary creations, and support local chefs.",
+  image = "/og-image.jpg",
+  url = "https://kooki.social",
+  type = "website"
+} = Astro.props;
+
+// Construct full URL for image
+const imageUrl = new URL(image, url).toString();
+const canonicalUrl = new URL(Astro.url.pathname, url).toString();
+---
+
+<!-- Primary Meta Tags -->
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+
+<!-- Canonical URL -->
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:site_name" content="Kooki" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalUrl} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:creator" content="@kooki" />
+<meta name="twitter:site" content="@kooki" />
+
+<!-- Additional Meta Tags -->
+<meta name="robots" content="index, follow" />
+<meta name="language" content="English" />
+<meta name="revisit-after" content="7 days" />
+<meta name="author" content="Kooki" />
+
+<!-- Theme Color -->
+<meta name="theme-color" content="#FF6B35" />
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Kooki",
+  "description": "Social marketplace for home-cooked food connecting home cooks with food lovers",
+  "url": url,
+  "logo": new URL("/logo.png", url).toString(),
+  "foundingDate": "2025",
+  "sameAs": [
+    "https://www.instagram.com/kooki",
+    "https://twitter.com/kooki",
+    "https://www.facebook.com/kooki"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Customer Service",
+    "email": "hello@kooki.social"
+  }
+})} />
+
+<!-- WebSite Schema -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Kooki",
+  "description": description,
+  "url": url,
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": `${url}/search?q={search_term_string}`
+    },
+    "query-input": "required name=search_term_string"
+  }
+})} />
+

@@ -1,0 +1,13 @@
+# Robots.txt for Kooki
+# Allow all bots to crawl the site
+
+User-agent: *
+Allow: /
+
+# Disallow admin/private areas (if any)
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://kooki.social/sitemap-index.xml
+
