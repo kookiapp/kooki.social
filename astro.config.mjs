@@ -3,10 +3,15 @@ import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 import alpinejs from '@astrojs/alpinejs';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [alpinejs()],
+  site: 'https://kooki.social',
+  integrations: [
+    alpinejs(),
+    sitemap()
+  ],
   vite: {
     plugins: [tailwindcss()]
   }
