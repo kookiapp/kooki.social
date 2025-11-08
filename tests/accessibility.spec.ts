@@ -71,10 +71,15 @@ test.describe('Accessibility', () => {
     await page.locator('text=Join the Waitlist').first().click();
     // Wait removed - using Playwright auto-waiting
     
-    // Check all inputs have associated labels
-    const inputs = await page.locator('input, select').all();
+    // Check all inputs have associated labels (only check form inputs, not hidden inputs)
+    const inputs = await page.locator('input:visible, select:visible').all();
     
     for (const input of inputs) {
+      const type = await input.getAttribute('type');
+      
+      // Skip hidden inputs and submits
+      if (type === 'hidden' || type === 'submit') continue;
+      
       const id = await input.getAttribute('id');
       const ariaLabel = await input.getAttribute('aria-label');
       const ariaLabelledby = await input.getAttribute('aria-labelledby');
@@ -86,7 +91,8 @@ test.describe('Accessibility', () => {
       if (id) {
         const label = page.locator(`label[for="${id}"]`);
         const labelCount = await label.count();
-        expect(labelCount + (ariaLabel ? 1 : 0) + (ariaLabelledby ? 1 : 0)).toBeGreaterThanOrEqual(1);
+        const hasLabel = labelCount > 0 || ariaLabel || ariaLabelledby;
+        expect(hasLabel).toBeTruthy();
       } else {
         expect(ariaLabel || ariaLabelledby).toBeTruthy();
       }

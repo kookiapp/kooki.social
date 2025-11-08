@@ -53,6 +53,10 @@ export default defineConfig({
     timeout: 120 * 1000,
     stdout: 'pipe',
     stderr: 'pipe',
+    env: {
+      // Disable Astro dev toolbar in tests
+      ASTRO_TELEMETRY_DISABLED: '1',
+    },
   },
 });
 

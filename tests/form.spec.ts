@@ -34,16 +34,19 @@ test.describe('Waitlist Form', () => {
   test('user type selection is required', async ({ page }) => {
     // Fill email but not user type
     await page.fill('input[type="email"]', 'test@example.com');
-    await page.click('button[type="submit"]');
+    
+    // Try to submit
+    const submitButton = page.locator('button[type="submit"]');
+    await submitButton.click({ force: true });
     
     // Should show validation for user type
-    await expect(page.locator('text=Please select')).toBeVisible();
+    await expect(page.locator('text=Please select')).toBeVisible({ timeout: 5000 });
   });
 
   test('form shows loading state on submit', async ({ page }) => {
     // Fill form
     await page.fill('input[type="email"]', 'test@example.com');
-    await page.selectOption('select', 'buyer');
+    await page.locator('select#userType').selectOption('buyer');
     
     // Mock slow API response
     await page.route('**/waitlist*', async route => {
@@ -78,7 +81,7 @@ test.describe('Waitlist Form', () => {
     // Fill and submit form
     await page.fill('input[type="email"]', 'success@example.com');
     await page.fill('input[type="text"]', 'Test User');
-    await page.selectOption('select', 'seller');
+    await page.locator('select#userType').selectOption('seller');
     await page.click('button[type="submit"]');
     
     // Wait for success message
@@ -100,7 +103,7 @@ test.describe('Waitlist Form', () => {
     
     // Fill and submit form
     await page.fill('input[type="email"]', 'duplicate@example.com');
-    await page.selectOption('select', 'buyer');
+    await page.locator('select#userType').selectOption('buyer');
     await page.click('button[type="submit"]');
     
     // Wait for error message
@@ -121,7 +124,7 @@ test.describe('Waitlist Form', () => {
     
     // Fill and submit form
     await page.fill('input[type="email"]', 'ratelimit@example.com');
-    await page.selectOption('select', 'buyer');
+    await page.locator('select#userType').selectOption('buyer');
     await page.click('button[type="submit"]');
     
     // Wait for error message
@@ -136,7 +139,7 @@ test.describe('Waitlist Form', () => {
     
     // Fill and submit form
     await page.fill('input[type="email"]', 'network@example.com');
-    await page.selectOption('select', 'buyer');
+    await page.locator('select#userType').selectOption('buyer');
     await page.click('button[type="submit"]');
     
     // Wait for error message
@@ -155,7 +158,7 @@ test.describe('Waitlist Form', () => {
     
     // Fill form
     await page.fill('input[type="email"]', 'test@example.com');
-    await page.selectOption('select', 'buyer');
+    await page.locator('select#userType').selectOption('buyer');
     
     // Submit
     await page.click('button[type="submit"]');

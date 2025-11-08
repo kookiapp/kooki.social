@@ -14,5 +14,9 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()]
+  },
+  // Disable dev toolbar when running tests
+  devToolbar: {
+    enabled: process.env.CI ? false : true
   }
 });
