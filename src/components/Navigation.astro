@@ -1,165 +1,84 @@
 ---
-// Navigation component with responsive design and mobile menu
+// Navigation - Bold, modern design
 ---
 
-<nav class="nav sticky top-0 z-50 bg-white border-b border-gray-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-16">
+<nav class="nav">
+  <div class="nav-container">
+    <div class="nav-content">
       <!-- Logo -->
-      <div class="flex-shrink-0">
-        <a 
-          href="#home" 
-          class="logo-link"
-          aria-label="Kooki home"
-        >
-          <img src="/favicon.svg" alt="Kooki" class="logo-image" />
-          <span class="logo-text">Kooki</span>
-        </a>
-      </div>
+      <a href="#home" class="logo" aria-label="Kooki home">
+        <img src="/favicon.svg" alt="Kooki" class="logo-icon" />
+        <span class="logo-text">KOOKI</span>
+      </a>
 
       <!-- Desktop Navigation -->
-      <div class="hidden md:flex md:items-center md:gap-8" x-data>
-        <a 
-          href="#features" 
-          class="text-secondary-500 hover:text-primary-500 font-medium transition-colors"
-          aria-label="Navigate to features section"
-          data-analytics="nav_link_click"
-          data-analytics-location="header"
-          data-analytics-label="features"
-        >
-          Features
-        </a>
-        <a 
-          href="#how-it-works" 
-          class="text-secondary-500 hover:text-primary-500 font-medium transition-colors"
-          aria-label="Navigate to how it works section"
-          data-analytics="nav_link_click"
-          data-analytics-location="header"
-          data-analytics-label="how-it-works"
-        >
-          How It Works
-        </a>
-        <a 
-          href="#about" 
-          class="text-secondary-500 hover:text-primary-500 font-medium transition-colors"
-          aria-label="Navigate to about section"
-          data-analytics="nav_link_click"
-          data-analytics-location="header"
-          data-analytics-label="about"
-        >
-          About
-        </a>
+      <div class="desktop-nav" x-data>
+        <div class="nav-links">
+          <a href="#features" class="nav-link">
+            Features
+          </a>
+          <a href="#how-it-works" class="nav-link">
+            How It Works
+          </a>
+          <a href="#why-kooki" class="nav-link">
+            Mission
+          </a>
+        </div>
         
-        <!-- CTA Button -->
         <button 
           @click="$dispatch('open-modal', 'waitlist')" 
           type="button"
-          class="nav-cta-button"
+          class="nav-cta"
           aria-label="Join the waitlist"
-          data-analytics="cta_click"
-          data-analytics-location="nav"
-          data-analytics-label="join-waitlist"
         >
           Join Waitlist
         </button>
       </div>
 
       <!-- Mobile Menu Button -->
-      <div class="md:hidden" x-data="{ open: false }">
+      <div class="mobile-menu-toggle" x-data="{ open: false }">
         <button 
           @click="open = !open"
           type="button"
-          class="text-secondary-500 hover:text-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-md p-2"
-          aria-expanded="false"
+          class="menu-button"
           :aria-expanded="open.toString()"
           aria-label="Toggle navigation menu"
         >
-          <span class="sr-only">Open main menu</span>
-          <!-- Hamburger Icon -->
-          <svg 
-            class="h-6 w-6" 
-            :class="{ 'hidden': open, 'block': !open }"
-            fill="none" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <!-- Close Icon -->
-          <svg 
-            class="h-6 w-6" 
-            :class="{ 'block': open, 'hidden': !open }"
-            fill="none" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <span class="menu-icon" :class="{ 'open': open }">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
         </button>
 
-        <!-- Mobile Menu -->
+        <!-- Mobile Menu Panel -->
         <div 
           x-show="open" 
-          x-transition:enter="transition ease-out duration-200"
-          x-transition:enter-start="opacity-0 scale-95"
-          x-transition:enter-end="opacity-100 scale-100"
-          x-transition:leave="transition ease-in duration-150"
-          x-transition:leave-start="opacity-100 scale-100"
-          x-transition:leave-end="opacity-0 scale-95"
-          class="absolute top-16 left-0 right-0 bg-white border-b border-gray-200 shadow-lg md:hidden"
+          x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 translate-y-4"
+          x-transition:enter-end="opacity-100 translate-y-0"
+          x-transition:leave="transition ease-in duration-200"
+          x-transition:leave-start="opacity-100 translate-y-0"
+          x-transition:leave-end="opacity-0 translate-y-4"
+          class="mobile-menu"
           @click.away="open = false"
           role="menu"
-          aria-orientation="vertical"
-          aria-labelledby="mobile-menu"
         >
-          <div class="px-4 py-6 space-y-4">
-            <a 
-              href="#features" 
-              @click="open = false"
-              class="block text-secondary-500 hover:text-primary-500 font-medium py-2 transition-colors"
-              role="menuitem"
-              aria-label="Navigate to features section"
-              data-analytics="nav_link_click"
-              data-analytics-location="mobile-menu"
-              data-analytics-label="features"
-            >
+          <div class="mobile-menu-content">
+            <a href="#features" @click="open = false" class="mobile-link" role="menuitem">
               Features
             </a>
-            <a 
-              href="#how-it-works" 
-              @click="open = false"
-              class="block text-secondary-500 hover:text-primary-500 font-medium py-2 transition-colors"
-              role="menuitem"
-              aria-label="Navigate to how it works section"
-              data-analytics="nav_link_click"
-              data-analytics-location="mobile-menu"
-              data-analytics-label="how-it-works"
-            >
+            <a href="#how-it-works" @click="open = false" class="mobile-link" role="menuitem">
               How It Works
             </a>
-            <a 
-              href="#about" 
-              @click="open = false"
-              class="block text-secondary-500 hover:text-primary-500 font-medium py-2 transition-colors"
-              role="menuitem"
-              aria-label="Navigate to about section"
-              data-analytics="nav_link_click"
-              data-analytics-location="mobile-menu"
-              data-analytics-label="about"
-            >
-              About
+            <a href="#why-kooki" @click="open = false" class="mobile-link" role="menuitem">
+              Mission
             </a>
             <button 
               @click="$dispatch('open-modal', 'waitlist'); open = false"
               type="button"
-              class="mobile-cta-button"
+              class="mobile-cta"
               role="menuitem"
-              aria-label="Join the waitlist"
-              data-analytics="cta_click"
-              data-analytics-location="mobile-nav"
-              data-analytics-label="join-waitlist"
             >
               Join Waitlist
             </button>
@@ -174,80 +93,227 @@
   .nav {
     position: sticky;
     top: 0;
+    z-index: 50;
+    background: white;
+    border-bottom: 2px solid #000;
+  }
+  
+  .nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    
+    @media (min-width: 768px) {
+      padding: 0 4rem;
+    }
+  }
+  
+  .nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
   }
   
   /* Logo */
-  .logo-link {
+  .logo {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
     text-decoration: none;
     transition: opacity 0.2s ease;
   }
   
-  .logo-link:hover {
-    opacity: 0.8;
+  .logo:hover {
+    opacity: 0.7;
   }
   
-  .logo-image {
-    width: 32px;
-    height: 32px;
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    
+    @media (min-width: 768px) {
+      width: 40px;
+      height: 40px;
+    }
   }
   
   .logo-text {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-primary-500, #FF6B35);
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #000;
+    letter-spacing: -0.02em;
+    
+    @media (min-width: 768px) {
+      font-size: 2rem;
+    }
   }
   
-  /* Ensure smooth transitions */
-  .nav a {
+  /* Desktop Navigation */
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 3rem;
+    
+    @media (min-width: 1024px) {
+      display: flex;
+    }
+  }
+  
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+  
+  .nav-link {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000;
+    text-decoration: none;
+    position: relative;
     transition: color 0.2s ease;
   }
   
-  .nav-cta-button {
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
     background: var(--color-primary-500, #FF6B35);
-    color: white;
-    font-weight: 600;
-    padding: 0.75rem 1.5rem;
-    border-radius: 4px;
-    border: none;
-    cursor: pointer;
-    transition: background 0.2s ease;
+    transition: width 0.3s ease;
   }
   
-  .nav-cta-button:hover {
-    background: var(--color-primary-600, #E55A2B);
+  .nav-link:hover {
+    color: var(--color-primary-500, #FF6B35);
   }
   
-  .mobile-cta-button {
-    display: block;
+  .nav-link:hover::after {
     width: 100%;
-    background: var(--color-primary-500, #FF6B35);
+  }
+  
+  .nav-cta {
+    background: #000;
     color: white;
+    padding: 0.875rem 2rem;
+    border: 2px solid #000;
+    font-size: 1rem;
     font-weight: 600;
-    padding: 0.875rem 1.5rem;
-    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .nav-cta:hover {
+    background: var(--color-primary-500, #FF6B35);
+    border-color: var(--color-primary-500, #FF6B35);
+    transform: translateY(-2px);
+  }
+  
+  /* Mobile Menu Toggle */
+  .mobile-menu-toggle {
+    display: block;
+    
+    @media (min-width: 1024px) {
+      display: none;
+    }
+  }
+  
+  .menu-button {
+    background: none;
     border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+  }
+  
+  .menu-icon {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 28px;
+  }
+  
+  .menu-icon span {
+    display: block;
+    height: 3px;
+    background: #000;
+    transition: all 0.3s ease;
+  }
+  
+  .menu-icon.open span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+  
+  .menu-icon.open span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .menu-icon.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(8px, -8px);
+  }
+  
+  /* Mobile Menu */
+  .mobile-menu {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: white;
+    z-index: 40;
+    overflow-y: auto;
+  }
+  
+  .mobile-menu-content {
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .mobile-link {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid #f5f5f5;
+  }
+  
+  .mobile-link:hover {
+    color: var(--color-primary-500, #FF6B35);
+  }
+  
+  .mobile-cta {
+    background: #000;
+    color: white;
+    padding: 1.25rem 2rem;
+    border: 2px solid #000;
+    font-size: 1.25rem;
+    font-weight: 700;
     cursor: pointer;
     text-align: center;
-    transition: background 0.2s ease;
+    margin-top: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
   }
   
-  .mobile-cta-button:hover {
-    background: var(--color-primary-600, #E55A2B);
+  .mobile-cta:hover {
+    background: var(--color-primary-500, #FF6B35);
+    border-color: var(--color-primary-500, #FF6B35);
   }
   
-  /* Screen reader only class */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
+  @media (prefers-reduced-motion: reduce) {
+    .nav-link::after,
+    .nav-cta,
+    .mobile-cta,
+    .menu-icon span {
+      transition: none;
+    }
   }
 </style>
