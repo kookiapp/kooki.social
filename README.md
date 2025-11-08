@@ -120,6 +120,7 @@ The `@theme` directive allows you to define custom design tokens that extend Tai
 - **Fonts:** Google Fonts (Inter)
 - **Interactivity:** Alpine.js
 - **Images:** Astro Image (automatic WebP/AVIF optimization)
+- **Analytics:** Cloudflare Analytics (automatic via Cloudflare DNS)
 
 ## Performance
 
@@ -167,3 +168,31 @@ To add optimized background images to the hero section:
 3. Astro will automatically optimize for WebP, AVIF, and responsive sizes
 
 See `src/assets/README.md` for detailed image optimization instructions.
+
+## Analytics
+
+Kooki uses **Cloudflare Analytics** which is automatically enabled when your domain is proxied through Cloudflare (orange cloud enabled).
+
+### Viewing Analytics
+
+1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com)
+2. Select your site: **kooki.social**
+3. Navigate to **Analytics & Logs** → **Traffic**
+
+### What's Tracked Automatically
+
+- ✅ **Page views** - All page visits
+- ✅ **Bandwidth usage** - Data transfer
+- ✅ **Visitor location** - Geographic data
+- ✅ **Traffic patterns** - Peak times, popular pages
+- ✅ **HTTP status codes** - Error rates, redirects
+
+### Privacy
+
+Cloudflare Analytics is:
+- ✅ **Privacy-friendly** - No cookies required
+- ✅ **GDPR compliant** - No consent banner needed
+- ✅ **Automatic** - No JavaScript needed
+- ✅ **Server-side** - Tracks at the network level
+
+**Note:** The `data-analytics` attributes on buttons and links are left in place for potential future use, but they're currently inactive since no analytics script is loaded.
