@@ -9,7 +9,12 @@
     "astro": "astro",
     "worker:dev": "wrangler dev workers/waitlist.ts",
     "worker:deploy": "wrangler deploy",
-    "worker:tail": "wrangler tail"
+    "worker:tail": "wrangler tail",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report"
   },
   "dependencies": {
     "@astrojs/alpinejs": "^0.4.9",
@@ -21,6 +26,7 @@
     "tailwindcss": "^4.1.16"
   },
   "devDependencies": {
+    "@playwright/test": "^1.56.1",
     "wrangler": "^4.46.0"
   }
 }
