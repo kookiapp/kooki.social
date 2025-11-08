@@ -1,0 +1,45 @@
+# Security Headers for Cloudflare Pages
+
+/*
+  # Prevent clickjacking attacks
+  X-Frame-Options: DENY
+  
+  # Prevent MIME type sniffing
+  X-Content-Type-Options: nosniff
+  
+  # Enable XSS protection
+  X-XSS-Protection: 1; mode=block
+  
+  # Referrer policy for privacy
+  Referrer-Policy: strict-origin-when-cross-origin
+  
+  # Content Security Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://kooki-waitlist.danieltogey.workers.dev https://*.workers.dev; frame-ancestors 'none';
+  
+  # Permissions Policy (restrict features)
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  
+  # Force HTTPS
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+# Cache static assets for 1 year
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache images for 1 week
+*.jpg
+  Cache-Control: public, max-age=604800
+
+*.png
+  Cache-Control: public, max-age=604800
+
+*.webp
+  Cache-Control: public, max-age=604800
+
+*.avif
+  Cache-Control: public, max-age=604800
+
+# Don't cache HTML
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
