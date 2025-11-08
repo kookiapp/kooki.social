@@ -1,6 +1,8 @@
-# Kooki.social - Landing Page
 
-A modern, high-performance landing page for Kooki, a social marketplace connecting home cooks with food lovers.
+# Kooki
+> A modern, high-performance landing page for Kooki, a social marketplace connecting home cooks with food lovers.
+
+<img width="1915" height="1077" alt="kookiweb" src="https://github.com/user-attachments/assets/3f8aa680-4c7d-4292-9bc2-28b76a5fac0d" />
 
 ## Installation
 
