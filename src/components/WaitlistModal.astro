@@ -304,14 +304,18 @@ import Modal from './Modal.astro';
   }
 
   .form-label {
-    font-size: 0.9375rem;
-    font-weight: 600;
+    font-size: 0.8125rem;
+    font-weight: 700;
     color: #000;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
   .optional {
     font-weight: 400;
-    color: #999;
+    color: #666;
+    text-transform: none;
+    letter-spacing: normal;
   }
 
   .required {
@@ -322,38 +326,52 @@ import Modal from './Modal.astro';
   .form-select {
     width: 100%;
     padding: 1rem 1.25rem;
-    border: 2px solid #e5e5e5;
+    border: 2px solid #000;
     border-radius: 0;
     font-size: 1rem;
-    transition: border-color 0.2s ease;
+    font-weight: 500;
+    transition: all 0.2s ease;
     background: white;
+  }
+
+  .form-input:hover:not(:disabled),
+  .form-select:hover:not(:disabled) {
+    border-color: var(--color-primary-500, #FF6B35);
+    box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.1);
   }
 
   .form-input:focus,
   .form-select:focus {
     outline: none;
-    border-color: #000;
+    border-color: var(--color-primary-500, #FF6B35);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
   }
 
   .form-input:disabled,
   .form-select:disabled {
     background: #f5f5f5;
     cursor: not-allowed;
-    opacity: 0.6;
+    opacity: 0.5;
+    border-color: #ccc;
   }
 
   .input-error {
-    border-color: #ef4444;
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
   }
 
   .form-select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23000'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23000' stroke-width='3'%3E%3Cpath stroke-linecap='square' stroke-linejoin='miter' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 1rem center;
-    background-size: 1.25rem;
-    padding-right: 3rem;
+    background-position: right 1.25rem center;
+    background-size: 1.5rem;
+    padding-right: 3.5rem;
     cursor: pointer;
+  }
+  
+  .form-select:hover:not(:disabled) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23FF6B35' stroke-width='3'%3E%3Cpath stroke-linecap='square' stroke-linejoin='miter' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
   }
 
   .error-message {
@@ -421,9 +439,10 @@ import Modal from './Modal.astro';
     padding: 1rem 1.25rem;
     background: #fee2e2;
     color: #991b1b;
-    border: 2px solid #fecaca;
+    border: 2px solid #ef4444;
     border-radius: 0;
     font-size: 0.9375rem;
+    font-weight: 600;
   }
 
   /* Success State */
@@ -441,6 +460,8 @@ import Modal from './Modal.astro';
     align-items: center;
     justify-content: center;
     margin: 0 auto 2rem;
+    border-radius: 0;
+    border: 3px solid #000;
   }
 
   .success-icon svg {
@@ -472,10 +493,13 @@ import Modal from './Modal.astro';
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
   .reset-button:hover {
-    background: #000;
+    background: var(--color-primary-500, #FF6B35);
+    border-color: var(--color-primary-500, #FF6B35);
     color: white;
   }
 
