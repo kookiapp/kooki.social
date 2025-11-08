@@ -11,11 +11,8 @@ test.describe('Waitlist Modal', () => {
     // Click hero CTA button
     await page.click('text=Join the Waitlist').first();
     
-    // Wait for Alpine.js transition
-    await page.waitForTimeout(300);
-    
-    // Modal should be visible
-    await expect(modal).toBeVisible();
+    // Modal should be visible (wait for it)
+    await expect(modal).toBeVisible({ timeout: 5000 });
     
     // Check modal content
     await expect(page.locator('[role="dialog"] h2')).toBeVisible();
@@ -29,7 +26,7 @@ test.describe('Waitlist Modal', () => {
     await page.click('nav button:has-text("Join Waitlist")');
     
     // Wait for transition
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     // Modal should be visible
     const modal = page.locator('[role="dialog"]');
@@ -41,14 +38,14 @@ test.describe('Waitlist Modal', () => {
     
     // Open modal
     await page.click('text=Join the Waitlist').first();
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     const modal = page.locator('[role="dialog"]');
     await expect(modal).toBeVisible();
     
     // Click close button
     await page.click('[role="dialog"] button[aria-label="Close modal"]');
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     // Modal should be hidden
     await expect(modal).toBeHidden();
@@ -59,14 +56,14 @@ test.describe('Waitlist Modal', () => {
     
     // Open modal
     await page.click('text=Join the Waitlist').first();
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     const modal = page.locator('[role="dialog"]');
     await expect(modal).toBeVisible();
     
     // Press Escape
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     // Modal should be hidden
     await expect(modal).toBeHidden();
@@ -77,14 +74,14 @@ test.describe('Waitlist Modal', () => {
     
     // Open modal
     await page.click('text=Join the Waitlist').first();
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     const modal = page.locator('[role="dialog"]');
     await expect(modal).toBeVisible();
     
     // Click backdrop (outside modal content)
     await page.locator('.modal-container').click({ position: { x: 5, y: 5 } });
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     // Modal should be hidden
     await expect(modal).toBeHidden();
@@ -99,7 +96,7 @@ test.describe('Waitlist Modal', () => {
     
     // Open modal
     await page.click('text=Join the Waitlist').first();
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     // Body overflow should be hidden
     const openOverflow = await page.evaluate(() => document.body.style.overflow);
@@ -107,7 +104,7 @@ test.describe('Waitlist Modal', () => {
     
     // Close modal
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     // Body overflow should be restored
     const closedOverflow = await page.evaluate(() => document.body.style.overflow);
@@ -119,7 +116,7 @@ test.describe('Waitlist Modal', () => {
     
     // Open modal
     await page.click('text=Join the Waitlist').first();
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     const modal = page.locator('[role="dialog"]');
     

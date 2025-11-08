@@ -138,8 +138,8 @@ test('my feature works', async ({ page }) => {
 ## Best Practices
 
 1. **Use Semantic Locators:** Prefer `text=`, `role=`, `aria-label` over CSS selectors
-2. **Mock API Calls:** Use `page.route()` to mock Worker endpoints
-3. **Wait for Animations:** Add `await page.waitForTimeout(300)` after Alpine.js transitions
+2. **Mock API Calls:** Use `page.route()` to mock Worker endpoints  
+3. **Use Auto-waiting:** Playwright automatically waits for elements - avoid `waitForTimeout`
 4. **Test User Flows:** Test complete user journeys, not just individual elements
 5. **Check Accessibility:** Include ARIA attributes and keyboard navigation in tests
 

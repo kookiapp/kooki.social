@@ -69,7 +69,7 @@ test.describe('Accessibility', () => {
     
     // Open modal to access form
     await page.click('text=Join the Waitlist').first();
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     // Check all inputs have associated labels
     const inputs = await page.locator('input, select').all();
@@ -98,7 +98,7 @@ test.describe('Accessibility', () => {
     
     // Open modal
     await page.click('text=Join the Waitlist').first();
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     // Focus should move into modal
     const focusedElement = await page.evaluate(() => {

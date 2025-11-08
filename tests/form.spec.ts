@@ -5,7 +5,7 @@ test.describe('Waitlist Form', () => {
     await page.goto('/');
     // Open modal
     await page.click('text=Join the Waitlist').first();
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
   });
 
   test('form displays all fields', async ({ page }) => {
