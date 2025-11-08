@@ -236,3 +236,44 @@ Cloudflare Analytics is:
 - ✅ **Server-side** - Tracks at the network level
 
 **Note:** The `data-analytics` attributes on buttons and links are left in place for potential future use, but they're currently inactive since no analytics script is loaded.
+
+## Testing
+
+Kooki uses **Playwright** for end-to-end testing to ensure critical user flows work correctly.
+
+### Running Tests
+
+```bash
+# Run all tests
+bun run test
+
+# Run tests in UI mode (interactive)
+bun run test:ui
+
+# Run tests in headed mode (see browser)
+bun run test:headed
+
+# Debug tests
+bun run test:debug
+
+# View test report
+bun run test:report
+```
+
+### Test Coverage
+
+- ✅ **Landing Page** - Page loads, sections present, SEO tags
+- ✅ **Navigation** - Desktop/mobile menu, sticky nav, scroll behavior
+- ✅ **Modal** - Opens/closes, keyboard navigation, ARIA attributes
+- ✅ **Form** - Validation, submission, error handling, loading states
+- ✅ **Responsive** - Mobile, tablet, desktop layouts
+- ✅ **Accessibility** - ARIA labels, keyboard navigation, focus management
+
+### CI/CD
+
+Tests run automatically in GitHub Actions:
+- On push to `master` and `feature/*` branches
+- On pull requests to `master`
+- Cloudflare Pages auto-deploys on push to `master`
+
+See [`tests/README.md`](./tests/README.md) for detailed testing documentation.
