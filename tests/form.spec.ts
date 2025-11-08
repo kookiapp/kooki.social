@@ -4,7 +4,7 @@ test.describe('Waitlist Form', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     // Open modal
-    await page.click('text=Join the Waitlist').first();
+    await page.locator('text=Join the Waitlist').first().click();
     // Wait removed - using Playwright auto-waiting
   });
 

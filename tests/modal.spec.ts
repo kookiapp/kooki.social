@@ -9,7 +9,7 @@ test.describe('Waitlist Modal', () => {
     await expect(modal).toBeHidden();
     
     // Click hero CTA button
-    await page.click('text=Join the Waitlist').first();
+    await page.locator('text=Join the Waitlist').first().click();
     
     // Modal should be visible (wait for it)
     await expect(modal).toBeVisible({ timeout: 5000 });
@@ -37,7 +37,7 @@ test.describe('Waitlist Modal', () => {
     await page.goto('/');
     
     // Open modal
-    await page.click('text=Join the Waitlist').first();
+    await page.locator('text=Join the Waitlist').first().click();
     // Wait removed - using Playwright auto-waiting
     
     const modal = page.locator('[role="dialog"]');
@@ -55,7 +55,7 @@ test.describe('Waitlist Modal', () => {
     await page.goto('/');
     
     // Open modal
-    await page.click('text=Join the Waitlist').first();
+    await page.locator('text=Join the Waitlist').first().click();
     // Wait removed - using Playwright auto-waiting
     
     const modal = page.locator('[role="dialog"]');
@@ -73,7 +73,7 @@ test.describe('Waitlist Modal', () => {
     await page.goto('/');
     
     // Open modal
-    await page.click('text=Join the Waitlist').first();
+    await page.locator('text=Join the Waitlist').first().click();
     // Wait removed - using Playwright auto-waiting
     
     const modal = page.locator('[role="dialog"]');
@@ -95,7 +95,7 @@ test.describe('Waitlist Modal', () => {
     expect(initialOverflow).not.toBe('hidden');
     
     // Open modal
-    await page.click('text=Join the Waitlist').first();
+    await page.locator('text=Join the Waitlist').first().click();
     // Wait removed - using Playwright auto-waiting
     
     // Body overflow should be hidden
@@ -115,7 +115,7 @@ test.describe('Waitlist Modal', () => {
     await page.goto('/');
     
     // Open modal
-    await page.click('text=Join the Waitlist').first();
+    await page.locator('text=Join the Waitlist').first().click();
     // Wait removed - using Playwright auto-waiting
     
     const modal = page.locator('[role="dialog"]');

@@ -68,7 +68,7 @@ test.describe('Accessibility', () => {
     await page.goto('/');
     
     // Open modal to access form
-    await page.click('text=Join the Waitlist').first();
+    await page.locator('text=Join the Waitlist').first().click();
     // Wait removed - using Playwright auto-waiting
     
     // Check all inputs have associated labels
@@ -97,7 +97,7 @@ test.describe('Accessibility', () => {
     await page.goto('/');
     
     // Open modal
-    await page.click('text=Join the Waitlist').first();
+    await page.locator('text=Join the Waitlist').first().click();
     // Wait removed - using Playwright auto-waiting
     
     // Focus should move into modal
@@ -176,7 +176,7 @@ test.describe('Accessibility', () => {
     await page.goto('/');
     
     // Page should still load and work
-    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('h1').first()).toBeVisible();
     
     // Animations should be reduced (this is handled by CSS)
     const hasReducedMotion = await page.evaluate(() => {
@@ -219,7 +219,7 @@ test.describe('Accessibility', () => {
     await page.goto('/');
     
     // Core content should be visible
-    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('h1').first()).toBeVisible();
     await expect(page.locator('nav')).toBeVisible();
     
     // Note: Modal and mobile menu require Alpine.js
