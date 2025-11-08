@@ -260,14 +260,12 @@ bun run test:debug
 bun run test:report
 ```
 
-### Test Coverage
+### Test Coverage (Smoke Tests)
 
-- ✅ **Landing Page** - Page loads, sections present, SEO tags
-- ✅ **Navigation** - Desktop/mobile menu, sticky nav, scroll behavior
-- ✅ **Modal** - Opens/closes, keyboard navigation, ARIA attributes
-- ✅ **Form** - Validation, submission, error handling, loading states
-- ✅ **Responsive** - Mobile, tablet, desktop layouts
-- ✅ **Accessibility** - ARIA labels, keyboard navigation, focus management
+- ✅ **Homepage** - Page loads with correct title and navigation
+- ✅ **Modal** - Opens, displays form fields, closes on escape
+- ✅ **Form Validation** - Submit button disabled until email entered
+- ✅ **Critical Flow** - Modal → Form → Validation working
 
 ### CI/CD
 
