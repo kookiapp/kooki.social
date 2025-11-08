@@ -20,7 +20,7 @@ const { quote, author, role, avatar } = Astro.props;
   <div class="testimonial-author">
     {avatar && (
       <div class="author-avatar">
-        <img src={avatar} alt={author} />
+        <img src={avatar} alt={`${author}'s profile picture`} width="50" height="50" loading="lazy" />
       </div>
     )}
     {!avatar && (
