@@ -1,0 +1,25 @@
+# Cloudflare Worker Configuration for Kooki Waitlist
+name = "kooki-waitlist"
+main = "workers/waitlist.ts"
+compatibility_date = "2024-11-08"
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "kooki-waitlist-db"
+database_id = "93750c9d-d03e-4fae-a5fb-488687628e08"
+
+# KV Namespace for rate limiting
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "b6d91e26d4504a168cde7591c1cf18a3"
+
+# Routes (uncomment and adjust when ready to deploy)
+# routes = [
+#   { pattern = "kooki.social/api/waitlist", zone_name = "kooki.social" }
+# ]
+
+# Local development settings
+[dev]
+port = 8787
+
