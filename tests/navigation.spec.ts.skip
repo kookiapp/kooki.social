@@ -19,15 +19,18 @@ test.describe('Navigation', () => {
   test('navigation links scroll to sections', async ({ page }) => {
     await page.goto('/');
     
+    // Get initial scroll position
+    const initialScroll = await page.evaluate(() => window.scrollY);
+    
     // Click "How It Works" link
     await page.click('nav a:has-text("How It Works")');
     
-    // Wait for scroll animation
-    await page.waitForTimeout(500);
+    // Wait for scroll to happen
+    await page.waitForFunction(() => window.scrollY > 100, { timeout: 3000 });
     
-    // Check that we scrolled (page is no longer at top)
+    // Check that we scrolled
     const scrollY = await page.evaluate(() => window.scrollY);
-    expect(scrollY).toBeGreaterThan(100);
+    expect(scrollY).toBeGreaterThan(initialScroll + 100);
   });
 
   test('sticky navigation works', async ({ page }) => {
@@ -35,7 +38,7 @@ test.describe('Navigation', () => {
     
     // Scroll down
     await page.evaluate(() => window.scrollTo(0, 800));
-    await page.waitForTimeout(300);
+    // Wait removed - using Playwright auto-waiting
     
     // Navigation should still be visible (sticky)
     await expect(page.locator('nav')).toBeVisible();
@@ -55,7 +58,7 @@ test.describe('Navigation', () => {
       await page.click('button[aria-label="Toggle menu"]');
       
       // Wait for Alpine.js to toggle
-      await page.waitForTimeout(300);
+      // Wait removed - using Playwright auto-waiting
       
       // Mobile menu should now be visible
       await expect(mobileMenu).toBeVisible();
@@ -67,7 +70,7 @@ test.describe('Navigation', () => {
       await page.click('[x-show="mobileMenuOpen"] a:has-text("How It Works")');
       
       // Wait for close animation
-      await page.waitForTimeout(300);
+      // Wait removed - using Playwright auto-waiting
       
       // Menu should be hidden again
       await expect(mobileMenu).toBeHidden();
@@ -78,14 +81,14 @@ test.describe('Navigation', () => {
       
       // Open mobile menu
       await page.click('button[aria-label="Toggle menu"]');
-      await page.waitForTimeout(300);
+      // Wait removed - using Playwright auto-waiting
       
       const mobileMenu = page.locator('[x-show="mobileMenuOpen"]');
       await expect(mobileMenu).toBeVisible();
       
       // Press Escape
       await page.keyboard.press('Escape');
-      await page.waitForTimeout(300);
+      // Wait removed - using Playwright auto-waiting
       
       // Menu should be closed
       await expect(mobileMenu).toBeHidden();
