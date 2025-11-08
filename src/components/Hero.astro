@@ -31,7 +31,7 @@
           aria-label="Join the Kooki waitlist"
           type="button"
         >
-          Join Waitlist
+          <span>Join Waitlist</span>
         </button>
         <span class="cta-note">No spam, just updates when we launch</span>
       </div>
@@ -209,11 +209,16 @@
     height: 100%;
     background: var(--color-primary-500, #FF6B35);
     transition: left 0.3s ease;
-    z-index: -1;
+    z-index: 0;
   }
   
   .btn-primary:hover::before {
     left: 0;
+  }
+  
+  .btn-primary span {
+    position: relative;
+    z-index: 1;
   }
   
   .cta-note {
