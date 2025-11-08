@@ -12,7 +12,7 @@ test.describe('Smoke Tests', () => {
     await page.goto('/');
     
     // Open modal
-    await page.locator('text=Join the Waitlist').first().click();
+    await page.locator('text=Join Waitlist').first().click();
     
     // Check modal appeared
     const modal = page.locator('[role="dialog"]');
@@ -25,7 +25,7 @@ test.describe('Smoke Tests', () => {
 
   test('form validation works', async ({ page }) => {
     await page.goto('/');
-    await page.locator('text=Join the Waitlist').first().click();
+    await page.locator('text=Join Waitlist').first().click();
     
     const modal = page.locator('[role="dialog"]');
     await expect(modal).toBeVisible({ timeout: 5000 });
@@ -43,7 +43,7 @@ test.describe('Smoke Tests', () => {
 
   test('modal closes on escape', async ({ page }) => {
     await page.goto('/');
-    await page.locator('text=Join the Waitlist').first().click();
+    await page.locator('text=Join Waitlist').first().click();
     
     const modal = page.locator('[role="dialog"]');
     await expect(modal).toBeVisible({ timeout: 5000 });
