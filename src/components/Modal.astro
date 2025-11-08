@@ -1,5 +1,5 @@
 ---
-// Modal Component - Bold, modern design
+// Modal Component - Bottom sheet on mobile, centered on desktop
 interface Props {
   id?: string;
   size?: 'sm' | 'md' | 'lg';
@@ -30,23 +30,56 @@ const { id = 'modal', size = 'md' } = Astro.props;
     aria-hidden="true"
   ></div>
 
-  <!-- Modal Content -->
+  <!-- Modal Content Container -->
   <div 
     x-show="open"
-    x-transition:enter="transition ease-out duration-300"
-    x-transition:enter-start="opacity-0 scale-95"
-    x-transition:enter-end="opacity-100 scale-100"
-    x-transition:leave="transition ease-in duration-200"
-    x-transition:leave-start="opacity-100 scale-100"
-    x-transition:leave-end="opacity-0 scale-95"
     class="modal-container"
-    @click.self="open = false; document.body.style.overflow = '';"
     role="dialog"
     aria-modal="true"
     :aria-labelledby="`${id}-title`"
   >
+    <!-- Mobile: Bottom Sheet -->
     <div 
-      class={`modal-content modal-${size}`}
+      x-show="open"
+      x-transition:enter="transition ease-out duration-300"
+      x-transition:enter-start="translate-y-full"
+      x-transition:enter-end="translate-y-0"
+      x-transition:leave="transition ease-in duration-200"
+      x-transition:leave-start="translate-y-0"
+      x-transition:leave-end="translate-y-full"
+      class={`modal-content modal-mobile modal-${size}`}
+    >
+      <!-- Drag Handle -->
+      <div class="drag-handle-area" @click="open = false; document.body.style.overflow = '';"></div>
+      
+      <!-- Close Button -->
+      <button 
+        @click="open = false; document.body.style.overflow = '';"
+        class="modal-close"
+        aria-label="Close modal"
+        type="button"
+      >
+        <span class="close-line close-line-1"></span>
+        <span class="close-line close-line-2"></span>
+      </button>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <slot />
+      </div>
+    </div>
+
+    <!-- Desktop: Centered Modal -->
+    <div 
+      x-show="open"
+      x-transition:enter="transition ease-out duration-300"
+      x-transition:enter-start="opacity-0 scale-95"
+      x-transition:enter-end="opacity-100 scale-100"
+      x-transition:leave="transition ease-in duration-200"
+      x-transition:leave-start="opacity-100 scale-100"
+      x-transition:leave-end="opacity-0 scale-95"
+      class={`modal-content modal-desktop modal-${size}`}
+      @click.self="open = false; document.body.style.overflow = '';"
     >
       <!-- Close Button -->
       <button 
@@ -84,24 +117,50 @@ const { id = 'modal', size = 'md' } = Astro.props;
     inset: 0;
     z-index: 9999;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    padding: 1rem;
-    overflow-y: auto;
+    
+    @media (min-width: 768px) {
+      align-items: center;
+      padding: 1rem;
+    }
   }
 
   .modal-content {
     position: relative;
     width: 100%;
     background: white;
-    border: 3px solid #000;
-    box-shadow: 12px 12px 0 rgba(0, 0, 0, 1);
-    max-height: calc(100vh - 2rem);
     overflow-y: auto;
-    margin: auto;
   }
 
-  /* Size Variants */
+  /* Mobile: Bottom Sheet */
+  .modal-mobile {
+    display: block;
+    max-height: 90vh;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border: 3px solid #000;
+    border-bottom: none;
+    
+    @media (min-width: 768px) {
+      display: none;
+    }
+  }
+
+  /* Desktop: Centered Modal */
+  .modal-desktop {
+    display: none;
+    max-height: calc(100vh - 2rem);
+    border: 3px solid #000;
+    box-shadow: 12px 12px 0 rgba(0, 0, 0, 1);
+    margin: auto;
+    
+    @media (min-width: 768px) {
+      display: block;
+    }
+  }
+
+  /* Size Variants (Desktop) */
   .modal-sm {
     max-width: 400px;
   }
@@ -114,11 +173,27 @@ const { id = 'modal', size = 'md' } = Astro.props;
     max-width: 800px;
   }
 
-  /* Close Button - X made of lines */
+  /* Drag Handle (Mobile Only) */
+  .drag-handle-area {
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .drag-handle-area::before {
+    content: '';
+    width: 40px;
+    height: 4px;
+    background: #ccc;
+    border-radius: 2px;
+  }
+
+  /* Close Button */
   .modal-close {
     position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
+    top: 1rem;
+    right: 1rem;
     z-index: 10;
     width: 44px;
     height: 44px;
@@ -131,6 +206,8 @@ const { id = 'modal', size = 'md' } = Astro.props;
     transition: all 0.3s ease;
     
     @media (min-width: 768px) {
+      top: 1.5rem;
+      right: 1.5rem;
       width: 48px;
       height: 48px;
     }
@@ -162,7 +239,7 @@ const { id = 'modal', size = 'md' } = Astro.props;
   }
 
   .modal-body {
-    padding: 2rem;
+    padding: 0 1.5rem 2rem;
     
     @media (min-width: 768px) {
       padding: 3.5rem;
@@ -186,10 +263,14 @@ const { id = 'modal', size = 'md' } = Astro.props;
     background: var(--color-primary-500, #FF6B35);
   }
 
+  /* Smooth scrolling on iOS */
+  .modal-content {
+    -webkit-overflow-scrolling: touch;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .modal-close {
       transition: none;
     }
   }
 </style>
-
