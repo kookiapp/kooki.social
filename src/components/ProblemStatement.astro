@@ -1,5 +1,5 @@
 ---
-// Problem Statement Section - Pure CSS, no JavaScript
+// Problem Statement Section - Clean design
 ---
 
 <section id="problem" class="problem-section">
@@ -11,22 +11,13 @@
         <span class="emphasis">What if it all came together?</span>
       </p>
     </div>
-    
-    <!-- Decorative element -->
-    <div class="problem-decoration">
-      <svg class="decoration-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <path fill="#FFE8DC" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,73.1,42.4C64.8,55.6,53.8,67.4,40.3,74.8C26.8,82.2,10.9,85.2,-4.8,83.5C-20.5,81.8,-41,75.4,-56.2,65.1C-71.4,54.8,-81.3,40.6,-85.6,24.8C-89.9,9,-88.6,-8.4,-82.3,-23.9C-76,-39.4,-64.7,-53,-50.8,-59.8C-36.9,-66.6,-20.4,-66.6,-4.2,-68.2C12,-69.8,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
-      </svg>
-    </div>
   </div>
 </section>
 
 <style>
   .problem-section {
-    position: relative;
     padding: 6rem 2rem;
-    background: linear-gradient(180deg, #ffffff 0%, #faf7f5 100%);
-    overflow: hidden;
+    background: #fafafa;
     
     @media (min-width: 768px) {
       padding: 8rem 2rem;
@@ -34,14 +25,11 @@
   }
   
   .problem-container {
-    position: relative;
     max-width: 900px;
     margin: 0 auto;
   }
   
   .problem-content {
-    position: relative;
-    z-index: 1;
     text-align: center;
   }
   
@@ -65,7 +53,6 @@
   .highlight {
     color: var(--color-primary-500, #FF6B35);
     font-weight: 600;
-    position: relative;
   }
   
   .emphasis {
@@ -75,42 +62,4 @@
     font-size: 1.1em;
     color: var(--color-secondary-600, #1A202C);
   }
-  
-  /* Decorative Background Element */
-  .problem-decoration {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    max-width: 500px;
-    opacity: 0.15;
-    z-index: 0;
-    pointer-events: none;
-  }
-  
-  .decoration-svg {
-    width: 100%;
-    height: auto;
-    filter: blur(40px);
-  }
-  
-  /* Subtle animation on scroll (pure CSS) */
-  @media (prefers-reduced-motion: no-preference) {
-    .problem-text {
-      animation: fadeInUp 0.8s ease-out;
-    }
-  }
-  
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
 </style>
-

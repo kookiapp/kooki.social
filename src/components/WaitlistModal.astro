@@ -80,10 +80,10 @@ import Modal from './Modal.astro';
               aria-label="Select your interest type"
             >
               <option value="">Select one...</option>
-              <option value="foodie">🍽️ Foodie - I want to discover & order</option>
-              <option value="creator">👨‍🍳 Creator - I want to sell my food</option>
-              <option value="vendor">🏪 Vendor - I'm a business/vendor</option>
-              <option value="other">👀 Just curious</option>
+              <option value="foodie">Foodie - I want to discover & order</option>
+              <option value="creator">Creator - I want to sell my food</option>
+              <option value="vendor">Vendor - I'm a business/vendor</option>
+              <option value="other">Just curious</option>
             </select>
           </div>
         </div>
@@ -113,7 +113,6 @@ import Modal from './Modal.astro';
           role="alert"
           aria-live="polite"
         >
-          <span class="alert-icon">⚠️</span>
           <span x-text="errorMessage"></span>
         </div>
       </form>
@@ -126,7 +125,6 @@ import Modal from './Modal.astro';
         role="status"
         aria-live="polite"
       >
-        <div class="success-icon">✅</div>
         <h3 class="success-title">You're on the list!</h3>
         <p class="success-message">
           Thanks for joining! We'll notify you as soon as Kooki launches.
@@ -209,9 +207,9 @@ import Modal from './Modal.astro';
     width: 100%;
     padding: 0.875rem 1rem;
     border: 2px solid #e5e7eb;
-    border-radius: 12px;
+    border-radius: 4px;
     font-size: 1rem;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease;
     background: white;
   }
 
@@ -259,11 +257,11 @@ import Modal from './Modal.astro';
     background: var(--color-primary-500, #FF6B35);
     color: white;
     border: none;
-    border-radius: 50px;
+    border-radius: 4px;
     font-size: 1.125rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -273,8 +271,6 @@ import Modal from './Modal.astro';
 
   .submit-button:hover:not(:disabled) {
     background: var(--color-primary-600, #E55A2B);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
   }
 
   .submit-button:disabled {
@@ -311,7 +307,7 @@ import Modal from './Modal.astro';
 
   .alert {
     padding: 1rem;
-    border-radius: 12px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -334,24 +330,6 @@ import Modal from './Modal.astro';
     padding: 2rem 0;
   }
 
-  .success-icon {
-    font-size: 4rem;
-    margin-bottom: 1rem;
-    animation: successPop 0.5s ease-out;
-  }
-
-  @keyframes successPop {
-    0% {
-      transform: scale(0);
-    }
-    50% {
-      transform: scale(1.2);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-
   .success-title {
     font-size: 1.75rem;
     font-weight: 700;
@@ -371,7 +349,7 @@ import Modal from './Modal.astro';
     background: transparent;
     color: var(--color-primary-500, #FF6B35);
     border: 2px solid var(--color-primary-500, #FF6B35);
-    border-radius: 50px;
+    border-radius: 4px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -384,10 +362,6 @@ import Modal from './Modal.astro';
 
   @media (prefers-reduced-motion: reduce) {
     .spinner {
-      animation: none;
-    }
-    
-    .success-icon {
       animation: none;
     }
   }
