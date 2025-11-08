@@ -1,162 +1,105 @@
 ---
-// Waitlist Form Component with Alpine.js
-// Handles email collection, user type selection, and form states
+// Waitlist Form - Modern, bold design
 ---
 
-<section id="waitlist" class="waitlist-section">
+<section id="waitlist-form" class="waitlist-section">
   <div class="waitlist-container">
-    <div class="waitlist-content">
-      <h2 class="waitlist-title">Join Our Waitlist</h2>
-      <p class="waitlist-description">
-        Be the first to know when Kooki launches in your area. 
-        Get exclusive early access and special offers!
+    <div class="form-header">
+      <h2 class="form-title">Join the<br/>Waitlist</h2>
+      <p class="form-subtitle">
+        Be first in line when we launch
       </p>
     </div>
 
-    <!-- Alpine.js Form -->
-    <div 
-      class="form-wrapper"
-      x-data="waitlistForm()"
-      x-cloak
-    >
-      <form 
-        @submit.prevent="submitForm"
-        class="waitlist-form"
-        x-show="!success"
-        x-transition
-        data-analytics="waitlist_form_submit"
-      >
-        <!-- Name Input (Optional) -->
-        <div class="form-group">
-          <label for="name" class="form-label">
-            Name <span class="optional">(optional)</span>
-          </label>
-          <input
-            type="text"
-            id="name"
-            x-model="formData.name"
-            placeholder="Your name"
-            class="form-input"
-            :disabled="loading"
-            aria-label="Your name (optional)"
-          />
+    <div class="form-box" x-data="waitlistForm()" x-cloak>
+      <!-- Success State -->
+      <div x-show="success" class="success-state">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
         </div>
+        <h3 class="success-title">You're On The List!</h3>
+        <p class="success-message">
+          We'll notify you as soon as Kooki launches in your area.
+        </p>
+        <button @click="resetForm()" type="button" class="reset-btn">
+          Submit Another
+        </button>
+      </div>
 
-        <!-- Email Input (Required) -->
-        <div class="form-group">
-          <label for="email" class="form-label">
-            Email <span class="required">*</span>
-          </label>
-          <input
-            type="email"
-            id="email"
-            x-model="formData.email"
-            placeholder="you@example.com"
-            class="form-input"
-            :class="{ 'input-error': emailError }"
-            :disabled="loading"
-            required
-            aria-label="Email address"
-            aria-required="true"
-            @blur="validateEmail"
-          />
-          <p 
-            x-show="emailError" 
-            x-text="emailError"
-            class="error-message"
-            role="alert"
-          ></p>
-        </div>
-
-        <!-- User Type Select -->
-        <div class="form-group">
-          <label for="userType" class="form-label">
-            I'm interested as...
-          </label>
-          <div class="select-wrapper">
-            <select
-              id="userType"
-              x-model="formData.userType"
-              class="form-select"
+      <!-- Form State -->
+      <form x-show="!success" @submit.prevent="submitForm()" class="waitlist-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email" class="form-label">
+              Email <span class="required">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              x-model="formData.email"
+              @blur="validateEmail()"
               :disabled="loading"
-              aria-label="Select your interest type"
-            >
-              <option value="">Select one...</option>
-              <option value="foodie">🍽️ Foodie - I want to discover & order</option>
-              <option value="creator">👨‍🍳 Creator - I want to sell my food</option>
-              <option value="vendor">🏪 Vendor - I'm a business/vendor</option>
-              <option value="other">👀 Just curious</option>
-            </select>
+              :class="{ 'input-error': emailError }"
+              class="form-input"
+              placeholder="your@email.com"
+              required
+            />
+            <p x-show="emailError" x-text="emailError" class="error-text"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="name" class="form-label">
+              Name <span class="optional">(optional)</span>
+            </label>
+            <input
+              type="text"
+              id="name"
+              x-model="formData.name"
+              :disabled="loading"
+              class="form-input"
+              placeholder="Your name"
+            />
           </div>
         </div>
 
-        <!-- Submit Button -->
+        <div class="form-group">
+          <label for="userType" class="form-label">
+            I am a... <span class="optional">(optional)</span>
+          </label>
+          <select
+            id="userType"
+            x-model="formData.userType"
+            :disabled="loading"
+            class="form-select"
+          >
+            <option value="">Select one</option>
+            <option value="foodie">Food Lover</option>
+            <option value="creator">Home Chef</option>
+            <option value="vendor">Food Vendor</option>
+            <option value="other">Just Curious</option>
+          </select>
+        </div>
+
+        <div x-show="error" class="alert-error">
+          <span x-text="errorMessage"></span>
+        </div>
+
         <button
           type="submit"
-          class="submit-button"
-          :disabled="loading || !formData.email"
-          :class="{ 'button-loading': loading }"
-          aria-label="Submit waitlist form"
+          :disabled="!formData.email || loading"
+          class="submit-btn"
         >
-          <span x-show="!loading">Join the Waitlist</span>
-          <span x-show="loading" class="loading-spinner">
-            <svg class="spinner" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <circle class="spinner-circle" cx="12" cy="12" r="10" stroke-width="4" />
+          <span x-show="!loading">Join Waitlist</span>
+          <span x-show="loading" class="loading-text">
+            <svg class="spinner" viewBox="0 0 24 24">
+              <circle class="spinner-circle" cx="12" cy="12" r="10"/>
             </svg>
             Joining...
           </span>
         </button>
-
-        <!-- Error Message -->
-        <div 
-          x-show="error" 
-          x-transition
-          class="alert alert-error"
-          role="alert"
-          aria-live="polite"
-        >
-          <span class="alert-icon">⚠️</span>
-          <span x-text="errorMessage"></span>
-        </div>
       </form>
-
-      <!-- Success Message -->
-      <div 
-        x-show="success" 
-        x-transition
-        class="success-card"
-        role="status"
-        aria-live="polite"
-      >
-        <div class="success-icon">✅</div>
-        <h3 class="success-title">You're on the list!</h3>
-        <p class="success-message">
-          Thanks for joining! We'll notify you as soon as Kooki launches in your area.
-          <template x-if="formData.name">
-            <br /><strong x-text="formData.name"></strong>, we can't wait to have you!
-          </template>
-        </p>
-        <button 
-          @click="resetForm" 
-          class="reset-button"
-          aria-label="Submit another signup"
-        >
-          Submit another signup
-        </button>
-      </div>
-    </div>
-
-    <!-- Social Proof -->
-    <div class="waitlist-stats">
-      <div class="stat">
-        <span class="stat-number" x-text="totalSignups"></span>
-        <span class="stat-label">people joined</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-icon">🔥</span>
-        <span class="stat-label">Hot waitlist!</span>
-      </div>
     </div>
   </div>
 </section>
@@ -164,25 +107,19 @@
 <script>
   import Alpine from 'alpinejs';
 
-  // Waitlist form Alpine component
   document.addEventListener('alpine:init', () => {
     Alpine.data('waitlistForm', () => ({
-      // Form data
       formData: {
         name: '',
         email: '',
         userType: ''
       },
-      
-      // State
       loading: false,
       success: false,
       error: false,
       errorMessage: '',
       emailError: '',
-      totalSignups: 547, // Initial count
       
-      // Validate email
       validateEmail() {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (this.formData.email && !emailRegex.test(this.formData.email)) {
@@ -193,40 +130,32 @@
         return true;
       },
       
-      // Submit form
       async submitForm() {
-        // Reset states
         this.error = false;
         this.errorMessage = '';
         
-        // Validate email
         if (!this.validateEmail()) {
           return;
         }
         
-        // Check required field
         if (!this.formData.email) {
           this.errorMessage = 'Email is required';
           this.error = true;
           return;
         }
         
-        // Set loading state
         this.loading = true;
         
         try {
-          // Map userType to type expected by worker
-          const typeMap: Record<string, 'buyer' | 'seller' | 'both'> = {
+          const typeMap = {
             'foodie': 'buyer',
             'creator': 'seller',
             'vendor': 'seller',
             'other': 'buyer'
           };
           
-          // Get worker endpoint from environment variable or use default
           const workerEndpoint = import.meta.env.PUBLIC_WORKER_ENDPOINT || '/api/waitlist';
           
-          // Call Cloudflare Worker
           const response = await fetch(workerEndpoint, {
             method: 'POST',
             headers: { 
@@ -242,7 +171,6 @@
           const data = await response.json();
           
           if (!response.ok) {
-            // Handle specific error cases
             if (response.status === 409) {
               this.errorMessage = 'This email is already on the waitlist!';
             } else if (response.status === 429) {
@@ -254,11 +182,8 @@
             return;
           }
           
-          // Success!
           this.success = true;
-          this.totalSignups += 1;
-          
-          // Restore body scroll (in case modal was open)
+          this.formData = { name: '', email: '', userType: '' };
           document.body.style.overflow = '';
           
         } catch (err) {
@@ -270,7 +195,6 @@
         }
       },
       
-      // Reset form
       resetForm() {
         this.formData = {
           name: '',
@@ -289,55 +213,44 @@
 <style>
   .waitlist-section {
     padding: 6rem 2rem;
-    background: linear-gradient(135deg, var(--color-primary-500, #FF6B35) 0%, var(--color-primary-600, #E55A2B) 100%);
-    position: relative;
-    overflow: hidden;
+    background: var(--color-primary-500, #FF6B35);
     
     @media (min-width: 768px) {
-      padding: 8rem 2rem;
+      padding: 8rem 4rem;
     }
   }
   
   .waitlist-container {
-    max-width: 600px;
+    max-width: 800px;
     margin: 0 auto;
   }
   
-  .waitlist-content {
+  .form-header {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 4rem;
   }
   
-  .waitlist-title {
-    font-size: 2.5rem;
-    font-weight: 700;
+  .form-title {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 800;
+    line-height: 0.95;
     color: white;
     margin-bottom: 1rem;
-    
-    @media (min-width: 768px) {
-      font-size: 3rem;
-    }
+    letter-spacing: -0.03em;
   }
   
-  .waitlist-description {
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.95);
-    
-    @media (min-width: 768px) {
-      font-size: 1.25rem;
-    }
+  .form-subtitle {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
   }
   
-  /* Form Wrapper */
-  .form-wrapper {
+  .form-box {
     background: white;
-    border-radius: 24px;
-    padding: 2.5rem 2rem;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    padding: 3rem 2rem;
     
     @media (min-width: 768px) {
-      padding: 3rem;
+      padding: 4rem 3.5rem;
     }
   }
   
@@ -345,59 +258,64 @@
     display: none !important;
   }
   
-  /* Form Styles */
+  /* Form */
   .waitlist-form {
     display: flex;
     flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 1.5rem;
+    
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   
   .form-group {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
   
   .form-label {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--color-secondary-600, #1A202C);
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-  }
-  
-  .optional {
-    font-weight: 400;
-    color: var(--color-secondary-500, #2D3748);
-    font-size: 0.8125rem;
+    color: #000;
   }
   
   .required {
     color: var(--color-primary-500, #FF6B35);
   }
   
+  .optional {
+    font-weight: 400;
+    color: #999;
+  }
+  
   .form-input,
   .form-select {
     width: 100%;
-    padding: 0.875rem 1rem;
-    border: 2px solid #e5e7eb;
-    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    border: 2px solid #e5e5e5;
+    border-radius: 0;
     font-size: 1rem;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease;
     background: white;
   }
   
   .form-input:focus,
   .form-select:focus {
     outline: none;
-    border-color: var(--color-primary-500, #FF6B35);
-    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+    border-color: #000;
   }
   
   .form-input:disabled,
   .form-select:disabled {
-    background: #f3f4f6;
+    background: #f5f5f5;
     cursor: not-allowed;
     opacity: 0.6;
   }
@@ -406,62 +324,62 @@
     border-color: #ef4444;
   }
   
-  .select-wrapper {
-    position: relative;
-  }
-  
   .form-select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%232D3748'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23000'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 0.75rem center;
+    background-position: right 1rem center;
     background-size: 1.25rem;
-    padding-right: 2.5rem;
+    padding-right: 3rem;
     cursor: pointer;
   }
   
-  /* Error Message */
-  .error-message {
+  .error-text {
     font-size: 0.875rem;
     color: #ef4444;
-    margin-top: 0.25rem;
+    margin: 0;
   }
   
-  /* Submit Button */
-  .submit-button {
+  .alert-error {
+    padding: 1rem 1.25rem;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 2px solid #fecaca;
+    font-size: 0.9375rem;
+  }
+  
+  .submit-btn {
     width: 100%;
-    padding: 1rem 2rem;
-    background: var(--color-primary-500, #FF6B35);
+    padding: 1.25rem 2rem;
+    background: #000;
     color: white;
     border: none;
-    border-radius: 50px;
+    border-radius: 0;
     font-size: 1.125rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
+    
+    @media (min-width: 768px) {
+      padding: 1.5rem 2rem;
+      font-size: 1.25rem;
+    }
+  }
+  
+  .submit-btn:hover:not(:disabled) {
+    background: var(--color-primary-500, #FF6B35);
+  }
+  
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .loading-text {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-  }
-  
-  .submit-button:hover:not(:disabled) {
-    background: var(--color-primary-600, #E55A2B);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
-  }
-  
-  .submit-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-  }
-  
-  .loading-spinner {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
   
   .spinner {
@@ -479,133 +397,70 @@
   }
   
   @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
+    to { transform: rotate(360deg); }
   }
   
-  /* Alert */
-  .alert {
-    padding: 1rem;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.9375rem;
-    margin-top: 0.5rem;
-  }
-  
-  .alert-error {
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #fecaca;
-  }
-  
-  .alert-icon {
-    font-size: 1.25rem;
-  }
-  
-  /* Success Card */
-  .success-card {
+  /* Success State */
+  .success-state {
     text-align: center;
-    padding: 2rem;
+    padding: 2rem 0;
   }
   
   .success-icon {
-    font-size: 4rem;
-    margin-bottom: 1rem;
-    animation: successPop 0.5s ease-out;
+    width: 80px;
+    height: 80px;
+    background: #48BB78;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
   }
   
-  @keyframes successPop {
-    0% {
-      transform: scale(0);
-    }
-    50% {
-      transform: scale(1.2);
-    }
-    100% {
-      transform: scale(1);
-    }
+  .success-icon svg {
+    width: 40px;
+    height: 40px;
+    stroke-width: 3;
   }
   
   .success-title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--color-secondary-600, #1A202C);
-    margin-bottom: 0.75rem;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 1rem;
   }
   
   .success-message {
     font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--color-secondary-500, #2D3748);
+    color: #666;
     margin-bottom: 2rem;
   }
   
-  .reset-button {
-    padding: 0.75rem 1.5rem;
-    background: transparent;
-    color: var(--color-primary-500, #FF6B35);
-    border: 2px solid var(--color-primary-500, #FF6B35);
-    border-radius: 50px;
+  .reset-btn {
+    background: none;
+    border: 2px solid #000;
+    color: #000;
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
   }
   
-  .reset-button:hover {
-    background: var(--color-primary-500, #FF6B35);
+  .reset-btn:hover {
+    background: #000;
     color: white;
   }
   
-  /* Waitlist Stats */
-  .waitlist-stats {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-top: 2rem;
-    padding-top: 2rem;
-  }
-  
-  .stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-  }
-  
-  .stat-number {
-    font-size: 2rem;
-    font-weight: 700;
-    color: white;
-  }
-  
-  .stat-icon {
-    font-size: 1.5rem;
-  }
-  
-  .stat-label {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.9);
-  }
-  
-  .stat-divider {
-    width: 2px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.3);
-  }
-  
-  /* Accessibility */
   @media (prefers-reduced-motion: reduce) {
     .spinner {
       animation: none;
     }
     
-    .success-icon {
-      animation: none;
+    .submit-btn,
+    .reset-btn {
+      transition: none;
     }
   }
 </style>
-

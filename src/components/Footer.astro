@@ -1,384 +1,289 @@
 ---
-// Footer Component - Navigation, social links, and newsletter signup
+// Footer - Bold, modern design
 ---
 
 <footer class="footer">
   <div class="footer-container">
-    <!-- Main Footer Content - 4 Columns -->
-    <div class="footer-grid">
-      
-      <!-- Column 1: About -->
-      <div class="footer-column footer-about">
-        <a href="#home" class="footer-logo" aria-label="Kooki home">
-          <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
-          </svg>
-          <span class="logo-text">Kooki</span>
+    <!-- Main Content -->
+    <div class="footer-main">
+      <!-- Left: Brand -->
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo" aria-label="Kooki home">
+          <img src="/favicon.svg" alt="Kooki" class="brand-icon" />
+          <span class="brand-text">KOOKI</span>
         </a>
-        <p class="footer-description">
-          Where food meets community and commerce. Connecting home cooks with food lovers in your neighborhood.
+        <p class="brand-tagline">
+          Where food meets community and commerce
         </p>
-      </div>
-
-      <!-- Column 2: Navigation Links -->
-      <div class="footer-column footer-links">
-        <h3 class="footer-heading">Company</h3>
-        <ul class="footer-list">
-          <li>
-            <a href="#about" class="footer-link">About Us</a>
-          </li>
-          <li>
-            <a href="#contact" class="footer-link">Contact</a>
-          </li>
-          <li>
-            <a href="#privacy" class="footer-link">Privacy Policy</a>
-          </li>
-          <li>
-            <a href="#terms" class="footer-link">Terms of Service</a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Column 3: Social Media -->
-      <div class="footer-column footer-social">
-        <h3 class="footer-heading">Follow Us</h3>
-        <p class="social-description">
-          Stay updated with the latest from Kooki
-        </p>
-        <div class="social-links">
-          <a 
-            href="https://instagram.com/kooki" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="social-link"
-            aria-label="Follow us on Instagram"
-          >
-            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-          </a>
-          <a 
-            href="https://twitter.com/kooki" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="social-link"
-            aria-label="Follow us on Twitter"
-          >
-            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-            </svg>
-          </a>
-          <a 
-            href="https://facebook.com/kooki" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="social-link"
-            aria-label="Follow us on Facebook"
-          >
-            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-            </svg>
-          </a>
+        
+        <!-- Social Links -->
+        <div class="social-section">
+          <p class="social-label">Follow</p>
+          <div class="social-links">
+            <a 
+              href="https://instagram.com/joinkooki" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="Instagram"
+            >
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a 
+              href="https://twitter.com/joinkooki" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="Twitter"
+            >
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+              </svg>
+            </a>
+            <a 
+              href="https://facebook.com/joinkooki" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="Facebook"
+            >
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Column 4: Newsletter -->
-      <div class="footer-column footer-newsletter">
-        <h3 class="footer-heading">Stay Updated</h3>
-        <p class="newsletter-description">
-          Get the latest news and updates delivered to your inbox.
-        </p>
-        <form 
-          class="newsletter-form"
-          x-data="{ email: '', submitted: false }"
-          @submit.prevent="submitted = true; email = ''"
-        >
-          <div class="form-group" x-show="!submitted" x-transition>
-            <label for="newsletter-email" class="sr-only">Email address</label>
-            <input
-              type="email"
-              id="newsletter-email"
-              x-model="email"
-              placeholder="Enter your email"
-              class="newsletter-input"
-              required
-              aria-label="Email address for newsletter"
-            />
-            <button 
-              type="submit"
-              class="newsletter-button"
-              aria-label="Subscribe to newsletter"
-            >
-              <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-              </svg>
-            </button>
-          </div>
-          <div 
-            x-show="submitted" 
-            x-transition
-            class="success-message"
-            role="status"
-            aria-live="polite"
-          >
-            <svg class="success-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-            </svg>
-            <span>Thanks for subscribing!</span>
-          </div>
-        </form>
+      <!-- Right: Links -->
+      <div class="footer-links-grid">
+        <div class="link-column">
+          <h3 class="column-title">Company</h3>
+          <ul class="link-list">
+            <li><a href="#about" class="footer-link">About</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+            <li><a href="#careers" class="footer-link">Careers</a></li>
+          </ul>
+        </div>
+
+        <div class="link-column">
+          <h3 class="column-title">Legal</h3>
+          <ul class="link-list">
+            <li><a href="#privacy" class="footer-link">Privacy</a></li>
+            <li><a href="#terms" class="footer-link">Terms</a></li>
+            <li><a href="#cookies" class="footer-link">Cookies</a></li>
+          </ul>
+        </div>
+
+        <div class="link-column">
+          <h3 class="column-title">Product</h3>
+          <ul class="link-list">
+            <li><a href="#features" class="footer-link">Features</a></li>
+            <li><a href="#how-it-works" class="footer-link">How It Works</a></li>
+            <li><a href="#faq" class="footer-link">FAQ</a></li>
+          </ul>
+        </div>
       </div>
     </div>
 
-    <!-- Bottom Bar: Copyright -->
+    <!-- Bottom Bar -->
     <div class="footer-bottom">
-      <div class="footer-bottom-content">
-        <p class="copyright">
-          © {new Date().getFullYear()} Kooki. All rights reserved.
-        </p>
-        <p class="tagline">
-          Made with <span class="heart" aria-label="love">❤️</span> for food lovers everywhere
-        </p>
-      </div>
+      <p class="copyright">
+        © {new Date().getFullYear()} Kooki. All rights reserved.
+      </p>
+      <p class="made-with">
+        Made for food lovers everywhere
+      </p>
     </div>
   </div>
 </footer>
 
 <style>
   .footer {
-    background: var(--color-secondary-600, #1A202C);
-    color: rgba(255, 255, 255, 0.8);
-    padding: 4rem 2rem 2rem;
-    
-    @media (min-width: 768px) {
-      padding: 5rem 2rem 2rem;
-    }
-  }
-
-  .footer-container {
-    max-width: 80rem;
-    margin: 0 auto;
-  }
-
-  /* Grid Layout */
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    margin-bottom: 3rem;
+    background: #000;
+    color: white;
+    padding: 3rem 1.5rem 2rem;
     
     @media (min-width: 640px) {
-      grid-template-columns: repeat(2, 1fr);
+      padding: 4rem 2rem 2rem;
     }
     
-    @media (min-width: 1024px) {
-      grid-template-columns: 2fr 1fr 1fr 1.5fr;
-      gap: 4rem;
+    @media (min-width: 768px) {
+      padding: 6rem 4rem 3rem;
     }
   }
-
-  .footer-column {
+  
+  .footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  /* Main Content */
+  .footer-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    padding-bottom: 4rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    
+    @media (min-width: 1024px) {
+      grid-template-columns: 1.5fr 2fr;
+      gap: 6rem;
+    }
+  }
+  
+  /* Brand Section */
+  .footer-brand {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 2rem;
   }
-
-  /* Column 1: About */
-  .footer-logo {
+  
+  .brand-logo {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: white;
     text-decoration: none;
-    transition: color 0.2s ease;
     width: fit-content;
+    transition: opacity 0.2s ease;
   }
-
-  .footer-logo:hover {
-    color: var(--color-primary-500, #FF6B35);
+  
+  .brand-logo:hover {
+    opacity: 0.7;
   }
-
-  .logo-icon {
-    width: 32px;
-    height: 32px;
+  
+  .brand-icon {
+    width: 40px;
+    height: 40px;
   }
-
-  .footer-description {
-    font-size: 0.9375rem;
+  
+  .brand-text {
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.02em;
+  }
+  
+  .brand-tagline {
+    font-size: 1.125rem;
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.7);
-    margin-top: 0.5rem;
-  }
-
-  /* Column 2: Links */
-  .footer-heading {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: white;
-    margin-bottom: 0.5rem;
-  }
-
-  .footer-list {
-    list-style: none;
-    padding: 0;
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    max-width: 400px;
   }
-
-  .footer-link {
-    color: rgba(255, 255, 255, 0.7);
-    text-decoration: none;
-    font-size: 0.9375rem;
-    transition: color 0.2s ease;
-    display: inline-block;
-    width: fit-content;
+  
+  /* Social Section */
+  .social-section {
+    margin-top: 1rem;
   }
-
-  .footer-link:hover {
-    color: var(--color-primary-500, #FF6B35);
+  
+  .social-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 1rem;
   }
-
-  /* Column 3: Social */
-  .social-description {
-    font-size: 0.9375rem;
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 0.5rem;
-  }
-
+  
   .social-links {
     display: flex;
     gap: 1rem;
   }
-
+  
   .social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    color: white;
-    transition: all 0.2s ease;
-  }
-
-  .social-link:hover {
-    background: var(--color-primary-500, #FF6B35);
-    transform: translateY(-2px);
-  }
-
-  .social-icon {
-    width: 20px;
-    height: 20px;
-  }
-
-  /* Column 4: Newsletter */
-  .newsletter-description {
-    font-size: 0.9375rem;
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 0.5rem;
-  }
-
-  .newsletter-form {
-    margin-top: 0.5rem;
-  }
-
-  .form-group {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .newsletter-input {
-    flex: 1;
-    padding: 0.75rem 1rem;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
-    color: white;
-    font-size: 0.9375rem;
-    transition: all 0.2s ease;
-  }
-
-  .newsletter-input::placeholder {
-    color: rgba(255, 255, 255, 0.5);
-  }
-
-  .newsletter-input:focus {
-    outline: none;
-    background: rgba(255, 255, 255, 0.15);
-    border-color: var(--color-primary-500, #FF6B35);
-  }
-
-  .newsletter-button {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 48px;
     height: 48px;
-    background: var(--color-primary-500, #FF6B35);
-    border: none;
-    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
     color: white;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    flex-shrink: 0;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
   }
-
-  .newsletter-button:hover {
-    background: var(--color-primary-600, #E55A2B);
-    transform: translateX(2px);
+  
+  .social-link:hover {
+    background: var(--color-primary-500, #FF6B35);
+    border-color: var(--color-primary-500, #FF6B35);
   }
-
-  .button-icon {
+  
+  .social-icon {
     width: 20px;
     height: 20px;
   }
-
-  .success-message {
+  
+  /* Links Grid */
+  .footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  .link-column {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 1rem;
-    background: rgba(72, 187, 120, 0.2);
-    border: 1px solid rgba(72, 187, 120, 0.3);
-    border-radius: 8px;
-    color: #48bb78;
-    font-size: 0.9375rem;
+    flex-direction: column;
+    gap: 1.5rem;
   }
-
-  .success-icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
+  
+  .column-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0;
   }
-
-  /* Screen reader only */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
+  
+  .link-list {
+    list-style: none;
     padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
   }
-
+  
+  .footer-link {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    position: relative;
+    width: fit-content;
+  }
+  
+  .footer-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--color-primary-500, #FF6B35);
+    transition: width 0.3s ease;
+  }
+  
+  .footer-link:hover {
+    color: white;
+  }
+  
+  .footer-link:hover::after {
+    width: 100%;
+  }
+  
   /* Bottom Bar */
   .footer-bottom {
-    padding-top: 2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .footer-bottom-content {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    padding-top: 2rem;
     text-align: center;
     
     @media (min-width: 768px) {
@@ -387,53 +292,19 @@
       align-items: center;
     }
   }
-
+  
   .copyright,
-  .tagline {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.6);
+  .made-with {
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.5);
     margin: 0;
   }
-
-  .heart {
-    color: var(--color-primary-500, #FF6B35);
-    display: inline-block;
-    animation: heartbeat 1.5s ease-in-out infinite;
-  }
-
-  @keyframes heartbeat {
-    0%, 100% {
-      transform: scale(1);
-    }
-    10%, 30% {
-      transform: scale(1.1);
-    }
-    20%, 40% {
-      transform: scale(1);
-    }
-  }
-
-  /* Accessibility: Reduced motion */
+  
   @media (prefers-reduced-motion: reduce) {
-    .heart {
-      animation: none;
-    }
-    
     .social-link,
-    .newsletter-button,
-    .footer-link,
-    .footer-logo {
+    .brand-logo,
+    .footer-link::after {
       transition: none;
     }
-  }
-
-  /* Focus styles for accessibility */
-  .footer-link:focus,
-  .footer-logo:focus,
-  .social-link:focus,
-  .newsletter-input:focus,
-  .newsletter-button:focus {
-    outline: 2px solid var(--color-primary-500, #FF6B35);
-    outline-offset: 2px;
   }
 </style>

@@ -1,17 +1,19 @@
 ---
-// Waitlist Modal - Combines Modal + WaitlistForm
+// Waitlist Modal - Bold, modern design
 import Modal from './Modal.astro';
 ---
 
 <Modal id="waitlist" size="md">
   <div class="waitlist-modal-content">
-    <h2 class="modal-title" id="waitlist-title">
-      Join Our Waitlist
-    </h2>
-    <p class="modal-description">
-      Be the first to know when Kooki launches in your area. 
-      Get exclusive early access and special offers!
-    </p>
+    <div class="modal-header">
+      <div class="header-badge">Join Us</div>
+      <h2 class="modal-title" id="waitlist-title">
+        Get Early<br/>Access
+      </h2>
+      <p class="modal-description">
+        Be first in line when we launch
+      </p>
+    </div>
 
     <!-- Alpine.js Form -->
     <div 
@@ -24,6 +26,30 @@ import Modal from './Modal.astro';
         x-show="!success"
         x-transition
       >
+        <!-- Email Input (Required) -->
+        <div class="form-group">
+          <label for="modal-email" class="form-label">
+            Email <span class="required">*</span>
+          </label>
+          <input
+            type="email"
+            id="modal-email"
+            x-model="formData.email"
+            placeholder="your@email.com"
+            class="form-input"
+            :class="{ 'input-error': emailError }"
+            :disabled="loading"
+            required
+            @blur="validateEmail"
+          />
+          <p 
+            x-show="emailError" 
+            x-text="emailError"
+            class="error-message"
+            role="alert"
+          ></p>
+        </div>
+
         <!-- Name Input (Optional) -->
         <div class="form-group">
           <label for="modal-name" class="form-label">
@@ -36,56 +62,26 @@ import Modal from './Modal.astro';
             placeholder="Your name"
             class="form-input"
             :disabled="loading"
-            aria-label="Your name (optional)"
           />
-        </div>
-
-        <!-- Email Input (Required) -->
-        <div class="form-group">
-          <label for="modal-email" class="form-label">
-            Email <span class="required">*</span>
-          </label>
-          <input
-            type="email"
-            id="modal-email"
-            x-model="formData.email"
-            placeholder="you@example.com"
-            class="form-input"
-            :class="{ 'input-error': emailError }"
-            :disabled="loading"
-            required
-            aria-label="Email address"
-            aria-required="true"
-            @blur="validateEmail"
-          />
-          <p 
-            x-show="emailError" 
-            x-text="emailError"
-            class="error-message"
-            role="alert"
-          ></p>
         </div>
 
         <!-- User Type Select -->
         <div class="form-group">
           <label for="modal-userType" class="form-label">
-            I'm interested as...
+            I am a... <span class="optional">(optional)</span>
           </label>
-          <div class="select-wrapper">
-            <select
-              id="modal-userType"
-              x-model="formData.userType"
-              class="form-select"
-              :disabled="loading"
-              aria-label="Select your interest type"
-            >
-              <option value="">Select one...</option>
-              <option value="foodie">🍽️ Foodie - I want to discover & order</option>
-              <option value="creator">👨‍🍳 Creator - I want to sell my food</option>
-              <option value="vendor">🏪 Vendor - I'm a business/vendor</option>
-              <option value="other">👀 Just curious</option>
-            </select>
-          </div>
+          <select
+            id="modal-userType"
+            x-model="formData.userType"
+            class="form-select"
+            :disabled="loading"
+          >
+            <option value="">Select one</option>
+            <option value="foodie">Food Lover</option>
+            <option value="creator">Home Chef</option>
+            <option value="vendor">Food Vendor</option>
+            <option value="other">Just Curious</option>
+          </select>
         </div>
 
         <!-- Submit Button -->
@@ -93,13 +89,11 @@ import Modal from './Modal.astro';
           type="submit"
           class="submit-button"
           :disabled="loading || !formData.email"
-          :class="{ 'button-loading': loading }"
-          aria-label="Submit waitlist form"
         >
-          <span x-show="!loading">Join the Waitlist</span>
-          <span x-show="loading" class="loading-spinner">
-            <svg class="spinner" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <circle class="spinner-circle" cx="12" cy="12" r="10" stroke-width="4" />
+          <span x-show="!loading">Join Waitlist</span>
+          <span x-show="loading" class="loading-text">
+            <svg class="spinner" viewBox="0 0 24 24">
+              <circle class="spinner-circle" cx="12" cy="12" r="10" />
             </svg>
             Joining...
           </span>
@@ -109,66 +103,190 @@ import Modal from './Modal.astro';
         <div 
           x-show="error" 
           x-transition
-          class="alert alert-error"
+          class="alert-error"
           role="alert"
-          aria-live="polite"
         >
-          <span class="alert-icon">⚠️</span>
           <span x-text="errorMessage"></span>
         </div>
       </form>
 
-      <!-- Success Message -->
+      <!-- Success State -->
       <div 
         x-show="success" 
         x-transition
-        class="success-card"
+        class="success-state"
         role="status"
-        aria-live="polite"
       >
-        <div class="success-icon">✅</div>
-        <h3 class="success-title">You're on the list!</h3>
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3 class="success-title">You're In!</h3>
         <p class="success-message">
-          Thanks for joining! We'll notify you as soon as Kooki launches.
-          <template x-if="formData.name">
-            <br /><strong x-text="formData.name"></strong>, we can't wait to have you!
-          </template>
+          We'll notify you as soon as Kooki launches in your area.
         </p>
         <button 
           @click="resetForm" 
           class="reset-button"
-          aria-label="Submit another signup"
         >
-          Submit another signup
+          Submit Another
         </button>
       </div>
     </div>
   </div>
 </Modal>
 
+<script>
+  import Alpine from 'alpinejs';
+
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('waitlistForm', () => ({
+      formData: {
+        name: '',
+        email: '',
+        userType: ''
+      },
+      loading: false,
+      success: false,
+      error: false,
+      errorMessage: '',
+      emailError: '',
+      
+      validateEmail() {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (this.formData.email && !emailRegex.test(this.formData.email)) {
+          this.emailError = 'Please enter a valid email address';
+          return false;
+        }
+        this.emailError = '';
+        return true;
+      },
+      
+      async submitForm() {
+        this.error = false;
+        this.errorMessage = '';
+        
+        if (!this.validateEmail()) {
+          return;
+        }
+        
+        if (!this.formData.email) {
+          this.errorMessage = 'Email is required';
+          this.error = true;
+          return;
+        }
+        
+        this.loading = true;
+        
+        try {
+          const typeMap: Record<string, 'buyer' | 'seller' | 'both'> = {
+            'foodie': 'buyer',
+            'creator': 'seller',
+            'vendor': 'seller',
+            'other': 'buyer'
+          };
+          
+          const workerEndpoint = import.meta.env.PUBLIC_WORKER_ENDPOINT || '/api/waitlist';
+          
+          const response = await fetch(workerEndpoint, {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json' 
+            },
+            body: JSON.stringify({
+              email: this.formData.email,
+              name: this.formData.name || null,
+              type: typeMap[this.formData.userType] || 'buyer'
+            })
+          });
+          
+          const data = await response.json();
+          
+          if (!response.ok) {
+            if (response.status === 409) {
+              this.errorMessage = 'This email is already on the waitlist!';
+            } else if (response.status === 429) {
+              this.errorMessage = 'Too many requests. Please try again later.';
+            } else {
+              this.errorMessage = data.error || 'Something went wrong. Please try again.';
+            }
+            this.error = true;
+            return;
+          }
+          
+          this.success = true;
+          this.formData = { name: '', email: '', userType: '' };
+          document.body.style.overflow = '';
+          
+        } catch (err) {
+          this.error = true;
+          this.errorMessage = 'Network error. Please check your connection and try again.';
+          console.error('Waitlist signup error:', err);
+        } finally {
+          this.loading = false;
+        }
+      },
+      
+      resetForm() {
+        this.formData = {
+          name: '',
+          email: '',
+          userType: ''
+        };
+        this.success = false;
+        this.error = false;
+        this.errorMessage = '';
+        this.emailError = '';
+      }
+    }));
+  });
+</script>
+
 <style>
   .waitlist-modal-content {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .modal-header {
     text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: #000;
+    color: white;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
   }
 
   .modal-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--color-secondary-600, #1A202C);
-    margin-bottom: 0.75rem;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 1rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
     
     @media (min-width: 768px) {
-      font-size: 2.5rem;
+      font-size: 3.5rem;
     }
   }
 
   .modal-description {
     font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--color-secondary-500, #2D3748);
-    margin-bottom: 2rem;
+    color: #666;
+    margin: 0;
   }
 
+  /* Form */
   .form-wrapper {
     text-align: left;
   }
@@ -182,22 +300,18 @@ import Modal from './Modal.astro';
   .form-group {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
 
   .form-label {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--color-secondary-600, #1A202C);
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
+    color: #000;
   }
 
   .optional {
     font-weight: 400;
-    color: var(--color-secondary-500, #2D3748);
-    font-size: 0.8125rem;
+    color: #999;
   }
 
   .required {
@@ -207,24 +321,23 @@ import Modal from './Modal.astro';
   .form-input,
   .form-select {
     width: 100%;
-    padding: 0.875rem 1rem;
-    border: 2px solid #e5e7eb;
-    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    border: 2px solid #e5e5e5;
+    border-radius: 0;
     font-size: 1rem;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease;
     background: white;
   }
 
   .form-input:focus,
   .form-select:focus {
     outline: none;
-    border-color: var(--color-primary-500, #FF6B35);
-    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+    border-color: #000;
   }
 
   .form-input:disabled,
   .form-select:disabled {
-    background: #f3f4f6;
+    background: #f5f5f5;
     cursor: not-allowed;
     opacity: 0.6;
   }
@@ -233,60 +346,57 @@ import Modal from './Modal.astro';
     border-color: #ef4444;
   }
 
-  .select-wrapper {
-    position: relative;
-  }
-
   .form-select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%232D3748'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23000'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 0.75rem center;
+    background-position: right 1rem center;
     background-size: 1.25rem;
-    padding-right: 2.5rem;
+    padding-right: 3rem;
     cursor: pointer;
   }
 
   .error-message {
     font-size: 0.875rem;
     color: #ef4444;
-    margin-top: 0.25rem;
+    margin: 0;
   }
 
   .submit-button {
     width: 100%;
-    padding: 1rem 2rem;
-    background: var(--color-primary-500, #FF6B35);
+    padding: 1.25rem 2rem;
+    background: #000;
     color: white;
-    border: none;
-    border-radius: 50px;
+    border: 2px solid #000;
+    border-radius: 0;
     font-size: 1.125rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     margin-top: 0.5rem;
+    
+    @media (min-width: 768px) {
+      font-size: 1.25rem;
+    }
   }
 
   .submit-button:hover:not(:disabled) {
-    background: var(--color-primary-600, #E55A2B);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+    background: var(--color-primary-500, #FF6B35);
+    border-color: var(--color-primary-500, #FF6B35);
   }
 
   .submit-button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    transform: none;
   }
 
-  .loading-spinner {
+  .loading-text {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    gap: 0.75rem;
   }
 
   .spinner {
@@ -304,92 +414,77 @@ import Modal from './Modal.astro';
   }
 
   @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  .alert {
-    padding: 1rem;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.9375rem;
-    margin-top: 0.5rem;
+    to { transform: rotate(360deg); }
   }
 
   .alert-error {
+    padding: 1rem 1.25rem;
     background: #fee2e2;
     color: #991b1b;
-    border: 1px solid #fecaca;
+    border: 2px solid #fecaca;
+    border-radius: 0;
+    font-size: 0.9375rem;
   }
 
-  .alert-icon {
-    font-size: 1.25rem;
-  }
-
-  .success-card {
+  /* Success State */
+  .success-state {
     text-align: center;
     padding: 2rem 0;
   }
 
   .success-icon {
-    font-size: 4rem;
-    margin-bottom: 1rem;
-    animation: successPop 0.5s ease-out;
+    width: 80px;
+    height: 80px;
+    background: #48BB78;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
   }
 
-  @keyframes successPop {
-    0% {
-      transform: scale(0);
-    }
-    50% {
-      transform: scale(1.2);
-    }
-    100% {
-      transform: scale(1);
-    }
+  .success-icon svg {
+    width: 40px;
+    height: 40px;
   }
 
   .success-title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--color-secondary-600, #1A202C);
-    margin-bottom: 0.75rem;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
   }
 
   .success-message {
     font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--color-secondary-500, #2D3748);
+    color: #666;
     margin-bottom: 2rem;
+    line-height: 1.6;
   }
 
   .reset-button {
-    padding: 0.75rem 1.5rem;
-    background: transparent;
-    color: var(--color-primary-500, #FF6B35);
-    border: 2px solid var(--color-primary-500, #FF6B35);
-    border-radius: 50px;
+    background: none;
+    border: 2px solid #000;
+    color: #000;
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
   }
 
   .reset-button:hover {
-    background: var(--color-primary-500, #FF6B35);
+    background: #000;
     color: white;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .spinner {
+    .spinner,
+    .submit-button,
+    .reset-button {
       animation: none;
-    }
-    
-    .success-icon {
-      animation: none;
+      transition: none;
     }
   }
 </style>
-

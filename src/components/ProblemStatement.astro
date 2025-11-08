@@ -1,116 +1,150 @@
 ---
-// Problem Statement Section - Pure CSS, no JavaScript
+// Problem Statement - Diagonal split design
 ---
 
 <section id="problem" class="problem-section">
-  <div class="problem-container">
-    <div class="problem-content">
-      <p class="problem-text">
-        Food is everywhere online, but it's <span class="highlight">scattered</span>. 
-        Social media for content. Delivery apps for orders. Recipe sites for cooking. 
-        <span class="emphasis">What if it all came together?</span>
-      </p>
+  <div class="diagonal-split">
+    <div class="content-side">
+      <div class="content-wrapper">
+        <div class="label">The Problem</div>
+        <h2 class="section-title">
+          Food is everywhere online, but it's <span class="highlight">scattered</span>.
+        </h2>
+        <div class="problem-list">
+          <div class="problem-item">
+            <div class="item-number">01</div>
+            <p>Social media for content</p>
+          </div>
+          <div class="problem-item">
+            <div class="item-number">02</div>
+            <p>Delivery apps for orders</p>
+          </div>
+          <div class="problem-item">
+            <div class="item-number">03</div>
+            <p>Recipe sites for cooking</p>
+          </div>
+        </div>
+        <p class="big-question">
+          What if it all came together?
+        </p>
+      </div>
     </div>
-    
-    <!-- Decorative element -->
-    <div class="problem-decoration">
-      <svg class="decoration-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <path fill="#FFE8DC" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,73.1,42.4C64.8,55.6,53.8,67.4,40.3,74.8C26.8,82.2,10.9,85.2,-4.8,83.5C-20.5,81.8,-41,75.4,-56.2,65.1C-71.4,54.8,-81.3,40.6,-85.6,24.8C-89.9,9,-88.6,-8.4,-82.3,-23.9C-76,-39.4,-64.7,-53,-50.8,-59.8C-36.9,-66.6,-20.4,-66.6,-4.2,-68.2C12,-69.8,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
-      </svg>
-    </div>
+    <div class="color-side"></div>
   </div>
 </section>
 
 <style>
   .problem-section {
     position: relative;
-    padding: 6rem 2rem;
-    background: linear-gradient(180deg, #ffffff 0%, #faf7f5 100%);
     overflow: hidden;
+  }
+  
+  .diagonal-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 600px;
     
-    @media (min-width: 768px) {
-      padding: 8rem 2rem;
+    @media (min-width: 1024px) {
+      grid-template-columns: 1.3fr 1fr;
+      min-height: 700px;
     }
   }
   
-  .problem-container {
+  .content-side {
+    background: #000;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 3rem 1.5rem;
     position: relative;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  
-  .problem-content {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-  }
-  
-  .problem-text {
-    font-size: 1.5rem;
-    line-height: 1.7;
-    color: var(--color-secondary-600, #1A202C);
-    font-weight: 400;
-    margin: 0;
+    
+    @media (min-width: 640px) {
+      padding: 4rem 2rem;
+    }
     
     @media (min-width: 768px) {
-      font-size: 2rem;
-      line-height: 1.6;
+      padding: 6rem 4rem;
     }
     
     @media (min-width: 1024px) {
-      font-size: 2.25rem;
+      padding: 6rem;
+      clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
     }
+  }
+  
+  .content-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  .label {
+    display: inline-block;
+    background: var(--color-primary-500, #FF6B35);
+    color: white;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+  
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
   }
   
   .highlight {
     color: var(--color-primary-500, #FF6B35);
-    font-weight: 600;
     position: relative;
   }
   
-  .emphasis {
-    display: block;
-    margin-top: 1.5rem;
-    font-weight: 600;
-    font-size: 1.1em;
-    color: var(--color-secondary-600, #1A202C);
+  .problem-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
   }
   
-  /* Decorative Background Element */
-  .problem-decoration {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    max-width: 500px;
-    opacity: 0.15;
-    z-index: 0;
-    pointer-events: none;
+  .problem-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
   }
   
-  .decoration-svg {
-    width: 100%;
-    height: auto;
-    filter: blur(40px);
+  .item-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-primary-500, #FF6B35);
+    min-width: 48px;
   }
   
-  /* Subtle animation on scroll (pure CSS) */
-  @media (prefers-reduced-motion: no-preference) {
-    .problem-text {
-      animation: fadeInUp 0.8s ease-out;
+  .problem-item p {
+    font-size: 1.125rem;
+    margin: 0;
+    opacity: 0.9;
+  }
+  
+  .big-question {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary-500, #FF6B35);
+    margin: 0;
+    
+    @media (min-width: 768px) {
+      font-size: 2rem;
     }
   }
   
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+  .color-side {
+    background: var(--color-primary-500, #FF6B35);
+    display: none;
+    
+    @media (min-width: 1024px) {
+      display: block;
     }
   }
 </style>
-

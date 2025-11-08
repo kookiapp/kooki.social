@@ -1,287 +1,177 @@
 ---
-// Final CTA Section - Compelling call to action before footer
+// Final CTA Section - Bold split design
 ---
 
 <section id="cta" class="cta-section">
-  <div class="cta-container">
+  <div class="cta-grid">
     <div class="cta-content">
-      <!-- Decorative accent -->
-      <div class="cta-accent" aria-hidden="true">
-        <svg class="accent-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-        </svg>
-      </div>
-
-      <!-- Main content -->
-      <h2 class="cta-headline">
-        Ready to join the food revolution?
+      <div class="cta-badge">Ready?</div>
+      <h2 class="cta-title">
+        Join the<br/>
+        Food Revolution
       </h2>
-      
       <p class="cta-description">
-        Be among the first to experience where food meets community and commerce
+        Be among the first to experience where food meets community and commerce.
       </p>
-      
-      <!-- CTA Button -->
-      <div class="cta-button-wrapper" x-data>
+      <div class="cta-actions" x-data>
         <button 
           @click="$dispatch('open-modal', 'waitlist')"
           class="cta-button"
           type="button"
-          aria-label="Get early access to Kooki"
-          data-analytics="cta_click"
-          data-analytics-location="cta-section"
-          data-analytics-label="get-early-access"
         >
-          <span class="button-text">Get Early Access</span>
-          <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-          </svg>
+          <span>Get Early Access</span>
         </button>
       </div>
-
-      <!-- Social proof hint -->
-      <p class="cta-subtext">
-        <span class="subtext-icon">🔥</span>
-        Join <strong>500+</strong> people already on the waitlist
-      </p>
     </div>
-
-    <!-- Decorative background elements -->
-    <div class="cta-decoration decoration-1" aria-hidden="true"></div>
-    <div class="cta-decoration decoration-2" aria-hidden="true"></div>
-    <div class="cta-decoration decoration-3" aria-hidden="true"></div>
+    <div class="cta-visual">
+      <div class="visual-text">KOOKI</div>
+    </div>
   </div>
 </section>
 
 <style>
   .cta-section {
-    position: relative;
-    padding: 6rem 2rem;
-    background: linear-gradient(135deg, var(--color-primary-500, #FF6B35) 0%, var(--color-primary-600, #E55A2B) 50%, var(--color-primary-700, #CC4A21) 100%);
+    background: #000;
     overflow: hidden;
-    
-    @media (min-width: 768px) {
-      padding: 8rem 2rem;
-    }
+  }
+  
+  .cta-grid {
+    display: grid;
+    grid-template-columns: 1fr;
     
     @media (min-width: 1024px) {
-      padding: 10rem 2rem;
+      grid-template-columns: 1.2fr 1fr;
+      min-height: 600px;
     }
   }
-
-  .cta-container {
-    position: relative;
-    max-width: 56rem;
-    margin: 0 auto;
-    z-index: 1;
-  }
-
+  
   .cta-content {
-    text-align: center;
-    color: white;
-  }
-
-  /* Decorative accent */
-  .cta-accent {
-    display: inline-flex;
-    align-items: center;
+    padding: 4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
-    width: 64px;
-    height: 64px;
-    margin-bottom: 2rem;
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 50%;
-    backdrop-filter: blur(10px);
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .accent-icon {
-    width: 32px;
-    height: 32px;
-    color: white;
-  }
-
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0px);
+    
+    @media (min-width: 640px) {
+      padding: 6rem 2rem;
     }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  /* Typography */
-  .cta-headline {
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 1.5rem;
-    color: white;
     
     @media (min-width: 768px) {
-      font-size: 3rem;
+      padding: 8rem 4rem;
     }
     
     @media (min-width: 1024px) {
-      font-size: 3.5rem;
+      padding: 6rem;
     }
   }
-
-  .cta-description {
-    font-size: 1.125rem;
-    line-height: 1.6;
-    margin-bottom: 3rem;
-    color: rgba(255, 255, 255, 0.95);
-    max-width: 42rem;
-    margin-left: auto;
-    margin-right: auto;
-    
-    @media (min-width: 768px) {
-      font-size: 1.25rem;
-    }
-  }
-
-  /* CTA Button */
-  .cta-button-wrapper {
-    margin-bottom: 2rem;
-  }
-
-  .cta-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1.25rem 3rem;
-    background: white;
-    color: var(--color-primary-600, #E55A2B);
-    border: none;
-    border-radius: 50px;
-    font-size: 1.125rem;
+  
+  .cta-badge {
+    display: inline-block;
+    background: var(--color-primary-500, #FF6B35);
+    color: white;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  
+  .cta-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 0.9;
+    color: white;
+    margin-bottom: 2rem;
+    letter-spacing: -0.04em;
+  }
+  
+  .cta-description {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 3rem;
+    max-width: 500px;
+  }
+  
+  .cta-button {
+    background: var(--color-primary-500, #FF6B35);
+    color: white;
+    padding: 1.25rem 2.5rem;
+    border: none;
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 300px;
+    
+    @media (min-width: 640px) {
+      padding: 1.5rem 3.5rem;
+      font-size: 1.125rem;
+      width: auto;
+    }
     
     @media (min-width: 768px) {
-      padding: 1.5rem 3.5rem;
       font-size: 1.25rem;
     }
   }
-
+  
+  .cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: white;
+    transition: left 0.3s ease;
+    z-index: 0;
+  }
+  
+  .cta-button:hover::before {
+    left: 0;
+  }
+  
   .cta-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-    background: rgba(255, 255, 255, 0.95);
+    color: var(--color-primary-500, #FF6B35);
   }
-
-  .cta-button:active {
-    transform: translateY(-2px);
+  
+  .cta-button span {
+    position: relative;
+    z-index: 1;
   }
-
-  .button-text {
-    display: inline-block;
-  }
-
-  .button-icon {
-    width: 24px;
-    height: 24px;
-    transition: transform 0.3s ease;
-  }
-
-  .cta-button:hover .button-icon {
-    transform: translateX(4px);
-  }
-
-  /* Subtext */
-  .cta-subtext {
-    font-size: 0.9375rem;
-    color: rgba(255, 255, 255, 0.9);
+  
+  .cta-visual {
+    background: var(--color-primary-500, #FF6B35);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
     
-    @media (min-width: 768px) {
-      font-size: 1rem;
+    @media (max-width: 1023px) {
+      min-height: 300px;
     }
   }
-
-  .subtext-icon {
-    font-size: 1.25rem;
+  
+  .visual-text {
+    font-size: clamp(4rem, 12vw, 10rem);
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.15);
+    letter-spacing: -0.05em;
+    user-select: none;
+    transform: rotate(-10deg);
   }
-
-  .cta-subtext strong {
-    font-weight: 700;
-    color: white;
-  }
-
-  /* Decorative background elements */
-  .cta-decoration {
-    position: absolute;
-    border-radius: 50%;
-    opacity: 0.1;
-    pointer-events: none;
-  }
-
-  .decoration-1 {
-    width: 300px;
-    height: 300px;
-    background: white;
-    top: -100px;
-    left: -50px;
-    
-    @media (min-width: 768px) {
-      width: 400px;
-      height: 400px;
-      top: -150px;
-      left: -100px;
-    }
-  }
-
-  .decoration-2 {
-    width: 200px;
-    height: 200px;
-    background: white;
-    bottom: -50px;
-    right: -30px;
-    
-    @media (min-width: 768px) {
-      width: 300px;
-      height: 300px;
-      bottom: -100px;
-      right: -80px;
-    }
-  }
-
-  .decoration-3 {
-    width: 150px;
-    height: 150px;
-    background: white;
-    top: 50%;
-    right: 10%;
-    transform: translateY(-50%);
-    
-    @media (min-width: 768px) {
-      width: 250px;
-      height: 250px;
-    }
-  }
-
-  /* Accessibility: Reduced motion */
+  
   @media (prefers-reduced-motion: reduce) {
-    .cta-accent {
-      animation: none;
-    }
-    
-    .cta-button,
-    .button-icon {
+    .cta-button::before {
       transition: none;
     }
-  }
-
-  /* Focus styles for accessibility */
-  .cta-button:focus {
-    outline: none;
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.5), 0 15px 40px rgba(0, 0, 0, 0.3);
   }
 </style>
 
