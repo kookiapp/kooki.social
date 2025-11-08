@@ -34,16 +34,31 @@ interface RateLimitData {
   resetAt: number;
 }
 
-// CORS headers
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*', // In production, set this to your domain
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-  'Content-Type': 'application/json',
-};
+// CORS headers - dynamically set based on origin
+function getCorsHeaders(request: Request) {
+  const origin = request.headers.get('Origin') || '';
+  const allowedOrigins = [
+    'http://localhost:4321',
+    'https://kooki.social',
+    'https://www.kooki.social',
+    'https://kooki-social.pages.dev'
+  ];
+  
+  const allowOrigin = allowedOrigins.some(allowed => origin.startsWith(allowed)) ? origin : allowedOrigins[1];
+  
+  return {
+    'Access-Control-Allow-Origin': allowOrigin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Credentials': 'true',
+    'Content-Type': 'application/json',
+  };
+}
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const corsHeaders = getCorsHeaders(request);
+    
     // Handle CORS preflight
     if (request.method === 'OPTIONS') {
       return new Response(null, {
