@@ -1,20 +1,21 @@
 ---
-// Hero section - clean, modern design without image
+// Hero section - honest, compelling pre-launch design
 ---
 
 <section id="hero" class="hero-section">
   <div class="hero-container">
     <div class="hero-content">
       <div class="hero-badge">
-        <span class="badge-text">Connecting communities through food</span>
+        <span class="badge-dot"></span>
+        <span class="badge-text">Launching Soon</span>
       </div>
 
       <h1 class="hero-headline">
-        Where Food Becomes <span class="highlight">Connection</span>
+        The Social Marketplace for <span class="highlight">Home-Cooked Food</span>
       </h1>
       
       <p class="hero-subheadline">
-        Share your culinary life, discover local creators, and buy homemade meals—all in one place
+        Discover authentic homemade meals from talented cooks in your neighborhood. Share your culinary creations. Build a community around food.
       </p>
       
       <div class="hero-cta" x-data>
@@ -29,34 +30,45 @@
         >
           Join the Waitlist
         </button>
+        <p class="cta-subtext">Be the first to know when we launch</p>
       </div>
 
-      <!-- Stats Grid -->
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-number">500+</div>
-          <div class="stat-label">Food Enthusiasts</div>
+      <!-- Value Props -->
+      <div class="value-props">
+        <div class="prop-item">
+          <div class="prop-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+          </div>
+          <div class="prop-content">
+            <h3 class="prop-title">Community First</h3>
+            <p class="prop-description">Connect with cooks and food lovers in your area</p>
+          </div>
         </div>
-        <div class="stat-item">
-          <div class="stat-number">150+</div>
-          <div class="stat-label">Home Chefs</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">4.9</div>
-          <div class="stat-label">Average Rating</div>
-        </div>
-      </div>
 
-      <!-- Features list -->
-      <div class="hero-features">
-        <div class="feature-item">
-          <span class="feature-text">Home-cooked meals</span>
+        <div class="prop-item">
+          <div class="prop-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="prop-content">
+            <h3 class="prop-title">Fair Marketplace</h3>
+            <p class="prop-description">Home cooks keep more, buyers pay less</p>
+          </div>
         </div>
-        <div class="feature-item">
-          <span class="feature-text">Fresh ingredients</span>
-        </div>
-        <div class="feature-item">
-          <span class="feature-text">Support local chefs</span>
+
+        <div class="prop-item">
+          <div class="prop-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="prop-content">
+            <h3 class="prop-title">Authenticity Verified</h3>
+            <p class="prop-description">Real people, real food, real stories</p>
+          </div>
         </div>
       </div>
     </div>
@@ -65,7 +77,7 @@
 
 <style>
   .hero-section {
-    min-height: 90vh;
+    min-height: 85vh;
     display: flex;
     align-items: center;
     background: #ffffff;
@@ -77,47 +89,67 @@
     }
   }
   
-  /* Main Container - Centered Layout */
   .hero-container {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
     padding: 0 2rem;
   }
   
-  /* Content - Centered */
   .hero-content {
     text-align: center;
   }
   
   /* Badge */
   .hero-badge {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     background: #f5f5f5;
     padding: 0.5rem 1rem;
     border-radius: 4px;
     margin-bottom: 2rem;
     font-size: 0.875rem;
-    color: var(--color-secondary-500, #2D3748);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    color: var(--color-secondary-600, #1A202C);
     font-weight: 600;
+  }
+  
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--color-primary-500, #FF6B35);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  .badge-text {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
   
   /* Headline */
   .hero-headline {
-    font-size: 3.5rem;
+    font-size: 3rem;
     font-weight: 800;
     line-height: 1.1;
     color: var(--color-secondary-600, #1A202C);
     margin-bottom: 1.5rem;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     
     @media (min-width: 768px) {
-      font-size: 5rem;
+      font-size: 4.5rem;
     }
     
     @media (min-width: 1024px) {
-      font-size: 6rem;
+      font-size: 5.5rem;
     }
   }
   
@@ -131,10 +163,9 @@
     line-height: 1.6;
     color: var(--color-secondary-500, #2D3748);
     margin-bottom: 3rem;
-    max-width: 640px;
+    max-width: 700px;
     margin-left: auto;
     margin-right: auto;
-    font-weight: 400;
     
     @media (min-width: 768px) {
       font-size: 1.375rem;
@@ -143,7 +174,7 @@
   
   /* CTA */
   .hero-cta {
-    margin-bottom: 4rem;
+    margin-bottom: 5rem;
   }
   
   .cta-primary {
@@ -158,6 +189,7 @@
     border: none;
     cursor: pointer;
     transition: background 0.2s ease;
+    margin-bottom: 1rem;
     
     @media (min-width: 768px) {
       padding: 1.5rem 3.5rem;
@@ -169,89 +201,58 @@
     background: var(--color-primary-600, #E55A2B);
   }
   
-  /* Stats Grid */
-  .hero-stats {
+  .cta-subtext {
+    font-size: 0.875rem;
+    color: var(--color-secondary-500, #2D3748);
+    margin: 0;
+  }
+  
+  /* Value Props */
+  .value-props {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 2rem;
-    margin-bottom: 4rem;
-    padding: 3rem 2rem;
-    background: #fafafa;
-    border-radius: 4px;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: 900px;
+    margin: 0 auto;
     
-    @media (max-width: 640px) {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      padding: 2rem 1.5rem;
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
     }
   }
   
-  .stat-item {
+  .prop-item {
     text-align: center;
   }
   
-  .stat-number {
-    font-size: 2.5rem;
-    font-weight: 800;
+  .prop-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 1rem;
     color: var(--color-primary-500, #FF6B35);
-    line-height: 1;
+  }
+  
+  .prop-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .prop-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-secondary-600, #1A202C);
     margin-bottom: 0.5rem;
-    
-    @media (min-width: 768px) {
-      font-size: 3rem;
-    }
   }
   
-  .stat-label {
-    font-size: 0.875rem;
+  .prop-description {
+    font-size: 0.9375rem;
     color: var(--color-secondary-500, #2D3748);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    
-    @media (min-width: 768px) {
-      font-size: 1rem;
-    }
-  }
-  
-  /* Features List */
-  .hero-features {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    justify-content: center;
-  }
-  
-  .feature-item {
-    font-size: 1rem;
-    color: var(--color-secondary-500, #2D3748);
-    position: relative;
-    padding-left: 1.5rem;
-    
-    @media (min-width: 768px) {
-      font-size: 1.125rem;
-    }
-  }
-  
-  .feature-item::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 6px;
-    height: 6px;
-    background: var(--color-primary-500, #FF6B35);
-    border-radius: 2px;
+    margin: 0;
   }
   
   @media (prefers-reduced-motion: reduce) {
-    * {
-      animation: none !important;
-      transition: none !important;
+    .badge-dot {
+      animation: none;
     }
   }
 </style>

@@ -144,17 +144,6 @@
       </div>
     </div>
 
-    <!-- Social Proof -->
-    <div class="waitlist-stats">
-      <div class="stat">
-        <span class="stat-number" x-text="totalSignups"></span>
-        <span class="stat-label">people joined</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-label">Join the waitlist!</span>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -177,7 +166,6 @@
       error: false,
       errorMessage: '',
       emailError: '',
-      totalSignups: 547, // Initial count
       
       // Validate email
       validateEmail() {
@@ -251,9 +239,9 @@
             return;
           }
           
-          // Success!
+          // Success
           this.success = true;
-          this.totalSignups += 1;
+          this.formData = { name: '', email: '', userType: '' };
           
           // Restore body scroll (in case modal was open)
           document.body.style.overflow = '';
@@ -306,9 +294,10 @@
   
   .waitlist-title {
     font-size: 2.5rem;
-    font-weight: 700;
+    font-weight: 800;
     color: white;
     margin-bottom: 1rem;
+    letter-spacing: -0.02em;
     
     @media (min-width: 768px) {
       font-size: 3rem;
@@ -319,6 +308,9 @@
     font-size: 1.125rem;
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.95);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
     
     @media (min-width: 768px) {
       font-size: 1.25rem;
@@ -538,44 +530,6 @@
   .reset-button:hover {
     background: var(--color-primary-500, #FF6B35);
     color: white;
-  }
-  
-  /* Waitlist Stats */
-  .waitlist-stats {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-top: 2rem;
-    padding-top: 2rem;
-  }
-  
-  .stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-  }
-  
-  .stat-number {
-    font-size: 2rem;
-    font-weight: 700;
-    color: white;
-  }
-  
-  .stat-icon {
-    font-size: 1.5rem;
-  }
-  
-  .stat-label {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.9);
-  }
-  
-  .stat-divider {
-    width: 2px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.3);
   }
   
   /* Accessibility */
