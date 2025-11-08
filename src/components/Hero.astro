@@ -65,7 +65,11 @@
     background: #ffffff;
     position: relative;
     overflow: hidden;
-    padding: 6rem 2rem 4rem;
+    padding: 5rem 1.5rem 3rem;
+    
+    @media (min-width: 768px) {
+      padding: 6rem 2rem 4rem;
+    }
     
     @media (min-width: 1024px) {
       padding: 8rem 4rem 6rem;
@@ -184,15 +188,23 @@
   .btn-primary {
     background: #000;
     color: white;
-    padding: 1.25rem 3rem;
+    padding: 1rem 2rem;
     border-radius: 0;
     border: none;
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    width: 100%;
+    max-width: 280px;
+    
+    @media (min-width: 640px) {
+      padding: 1.25rem 3rem;
+      font-size: 1.125rem;
+      width: auto;
+    }
     
     @media (min-width: 768px) {
       padding: 1.5rem 4rem;
