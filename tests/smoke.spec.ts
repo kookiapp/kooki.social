@@ -11,31 +11,31 @@ test.describe('Smoke Tests', () => {
   test('modal opens and form is present', async ({ page }) => {
     await page.goto('/');
     
-    // Open modal
-    await page.locator('text=Join Waitlist').first().click();
+    // Open modal - use hero button which is always visible
+    await page.locator('button:has-text("Join Waitlist")').first().click();
     
     // Check modal appeared
-    const modal = page.locator('[role="dialog"]');
+    const modal = page.locator('[role="dialog"]').first();
     await expect(modal).toBeVisible({ timeout: 5000 });
     
-    // Check form fields in modal
-    await expect(modal.locator('#modal-email')).toBeVisible();
-    await expect(modal.locator('#modal-userType')).toBeVisible();
+    // Check form fields in modal - use first() to handle strict mode
+    await expect(modal.locator('#modal-email').first()).toBeVisible();
+    await expect(modal.locator('#modal-userType').first()).toBeVisible();
   });
 
   test('form validation works', async ({ page }) => {
     await page.goto('/');
-    await page.locator('text=Join Waitlist').first().click();
+    await page.locator('button:has-text("Join Waitlist")').first().click();
     
-    const modal = page.locator('[role="dialog"]');
+    const modal = page.locator('[role="dialog"]').first();
     await expect(modal).toBeVisible({ timeout: 5000 });
     
     // Try to submit empty form - button should be disabled
-    const submitBtn = modal.locator('button[type="submit"]');
+    const submitBtn = modal.locator('button[type="submit"]').first();
     await expect(submitBtn).toBeDisabled();
     
     // Fill email
-    await modal.locator('#modal-email').fill('test@example.com');
+    await modal.locator('#modal-email').first().fill('test@example.com');
     
     // Button should now be enabled
     await expect(submitBtn).toBeEnabled();
@@ -43,9 +43,9 @@ test.describe('Smoke Tests', () => {
 
   test('modal closes on escape', async ({ page }) => {
     await page.goto('/');
-    await page.locator('text=Join Waitlist').first().click();
+    await page.locator('button:has-text("Join Waitlist")').first().click();
     
-    const modal = page.locator('[role="dialog"]');
+    const modal = page.locator('[role="dialog"]').first();
     await expect(modal).toBeVisible({ timeout: 5000 });
     
     // Press escape
