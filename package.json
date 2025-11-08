@@ -6,7 +6,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "worker:dev": "wrangler dev workers/waitlist.ts",
+    "worker:deploy": "wrangler deploy",
+    "worker:tail": "wrangler tail"
   },
   "dependencies": {
     "@astrojs/alpinejs": "^0.4.9",
@@ -16,5 +19,8 @@
     "alpinejs": "^3.15.1",
     "astro": "^5.15.3",
     "tailwindcss": "^4.1.16"
+  },
+  "devDependencies": {
+    "wrangler": "^4.46.0"
   }
 }

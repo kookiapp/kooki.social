@@ -215,32 +215,55 @@
         this.loading = true;
         
         try {
-          // Simulate API call (replace with actual endpoint)
-          await new Promise(resolve => setTimeout(resolve, 1500));
+          // Map userType to type expected by worker
+          const typeMap: Record<string, 'buyer' | 'seller' | 'both'> = {
+            'foodie': 'buyer',
+            'creator': 'seller',
+            'vendor': 'seller',
+            'other': 'buyer'
+          };
           
-          // TODO: Replace with actual API endpoint
-          // const response = await fetch('/api/waitlist', {
-          //   method: 'POST',
-          //   headers: { 'Content-Type': 'application/json' },
-          //   body: JSON.stringify(this.formData)
-          // });
-          // 
-          // if (!response.ok) throw new Error('Signup failed');
+          // Get worker endpoint from environment variable or use default
+          const workerEndpoint = import.meta.env.PUBLIC_WORKER_ENDPOINT || '/api/waitlist';
+          
+          // Call Cloudflare Worker
+          const response = await fetch(workerEndpoint, {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json' 
+            },
+            body: JSON.stringify({
+              email: this.formData.email,
+              name: this.formData.name || null,
+              type: typeMap[this.formData.userType] || 'buyer'
+            })
+          });
+          
+          const data = await response.json();
+          
+          if (!response.ok) {
+            // Handle specific error cases
+            if (response.status === 409) {
+              this.errorMessage = 'This email is already on the waitlist!';
+            } else if (response.status === 429) {
+              this.errorMessage = 'Too many requests. Please try again later.';
+            } else {
+              this.errorMessage = data.error || 'Something went wrong. Please try again.';
+            }
+            this.error = true;
+            return;
+          }
           
           // Success!
           this.success = true;
           this.totalSignups += 1;
           
-          // Track event (if analytics enabled)
-          if (typeof gtag !== 'undefined') {
-            gtag('event', 'waitlist_signup', {
-              user_type: this.formData.userType
-            });
-          }
+          // Restore body scroll (in case modal was open)
+          document.body.style.overflow = '';
           
         } catch (err) {
           this.error = true;
-          this.errorMessage = 'Oops! Something went wrong. Please try again.';
+          this.errorMessage = 'Network error. Please check your connection and try again.';
           console.error('Waitlist signup error:', err);
         } finally {
           this.loading = false;

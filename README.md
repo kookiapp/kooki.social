@@ -25,6 +25,46 @@ bun dev
 bun build
 ```
 
+## Cloudflare Worker (Waitlist API)
+
+The waitlist form is powered by a Cloudflare Worker with D1 database storage and optional email notifications.
+
+### Quick Start
+
+1. **Install Wrangler:**
+```bash
+bun add -D wrangler
+```
+
+2. **Login to Cloudflare:**
+```bash
+bunx wrangler login
+```
+
+3. **Follow the complete setup guide:**
+See [`workers/README.md`](./workers/README.md) for detailed instructions on:
+- Creating the D1 database
+- Setting up KV for rate limiting
+- Configuring email notifications (optional)
+- Deploying the worker
+
+### Development
+
+Test the worker locally:
+```bash
+bun run worker:dev
+```
+
+Deploy to production:
+```bash
+bun run worker:deploy
+```
+
+View logs:
+```bash
+bun run worker:tail
+```
+
 ## Design System
 
 ### Color Palette
