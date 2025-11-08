@@ -137,6 +137,112 @@ import Modal from './Modal.astro';
   </div>
 </Modal>
 
+<script>
+  import Alpine from 'alpinejs';
+
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('waitlistForm', () => ({
+      formData: {
+        name: '',
+        email: '',
+        userType: ''
+      },
+      loading: false,
+      success: false,
+      error: false,
+      errorMessage: '',
+      emailError: '',
+      
+      validateEmail() {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (this.formData.email && !emailRegex.test(this.formData.email)) {
+          this.emailError = 'Please enter a valid email address';
+          return false;
+        }
+        this.emailError = '';
+        return true;
+      },
+      
+      async submitForm() {
+        this.error = false;
+        this.errorMessage = '';
+        
+        if (!this.validateEmail()) {
+          return;
+        }
+        
+        if (!this.formData.email) {
+          this.errorMessage = 'Email is required';
+          this.error = true;
+          return;
+        }
+        
+        this.loading = true;
+        
+        try {
+          const typeMap: Record<string, 'buyer' | 'seller' | 'both'> = {
+            'foodie': 'buyer',
+            'creator': 'seller',
+            'vendor': 'seller',
+            'other': 'buyer'
+          };
+          
+          const workerEndpoint = import.meta.env.PUBLIC_WORKER_ENDPOINT || '/api/waitlist';
+          
+          const response = await fetch(workerEndpoint, {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json' 
+            },
+            body: JSON.stringify({
+              email: this.formData.email,
+              name: this.formData.name || null,
+              type: typeMap[this.formData.userType] || 'buyer'
+            })
+          });
+          
+          const data = await response.json();
+          
+          if (!response.ok) {
+            if (response.status === 409) {
+              this.errorMessage = 'This email is already on the waitlist!';
+            } else if (response.status === 429) {
+              this.errorMessage = 'Too many requests. Please try again later.';
+            } else {
+              this.errorMessage = data.error || 'Something went wrong. Please try again.';
+            }
+            this.error = true;
+            return;
+          }
+          
+          this.success = true;
+          this.formData = { name: '', email: '', userType: '' };
+          document.body.style.overflow = '';
+          
+        } catch (err) {
+          this.error = true;
+          this.errorMessage = 'Network error. Please check your connection and try again.';
+          console.error('Waitlist signup error:', err);
+        } finally {
+          this.loading = false;
+        }
+      },
+      
+      resetForm() {
+        this.formData = {
+          name: '',
+          email: '',
+          userType: ''
+        };
+        this.success = false;
+        this.error = false;
+        this.errorMessage = '';
+        this.emailError = '';
+      }
+    }));
+  });
+</script>
+
 <style>
   .waitlist-modal-content {
     max-width: 500px;
